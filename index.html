@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Studio | Demos Interactivas para Negocios Locales</title>
+  <meta name="description" content="Sitios web rápidos, modernos y enfocados en convertir visitas en clientes por WhatsApp y correo.">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-hover: #1a2030;
+      --border: #242b3d;
+      --text: #f3f5f9;
+      --muted: #9aa4b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --radius: 16px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top right, #162238 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-block-size: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .container {
+      inline-size: min(1080px, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    header {
+      padding-block: 1.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    main {
+      padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-block: 0 1rem;
+      max-inline-size: 20ch;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: clamp(1rem, 0.9rem + 0.5vw, 1.2rem);
+      max-inline-size: 62ch;
+      margin-block: 0 2.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      flex: 1;
+    }
+
+    .card-meta {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      padding-block-start: 0.75rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #06131f;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn:hover, .btn:focus-visible {
+      opacity: 0.9;
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    footer {
+      padding-block: 1.5rem;
+      border-block-start: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card, .btn { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="./">Web Studio · Demos</a>
+      <span class="badge">Disponible para entregas en 24–48h</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Sitios web diseñados para convertir visitas en citas y pedidos.</h1>
+    <p class="lead">
+      Cada demostración está hecha a medida para un negocio real, optimizada para móvil, carga instantánea y contacto directo sin fricción.
+    </p>
+
+    <section aria-label="Demostraciones activas" class="grid">
+      <article class="card">
+        <span class="card-tag">Auto Detailing · Miami, FL (EN)</span>
+        <h2>Curbside Shine Detail</h2>
+        <p>Landing page móvil con selector de paquetes, calculadora estimada de servicio y solicitud de cotización en un clic.</p>
+        <div class="card-meta">Objetivo: Reemplazar Linktree genérico por web profesional</div>
+        <a class="btn" href="./curbside-shine/">Ver demo en vivo →</a>
+      </article>
+
+      <article class="card">
+        <span class="card-tag">Gastrobar · Bogotá (ES)</span>
+        <h2>Manduca Gourmet</h2>
+        <p>Carta digital filtrable (hamburguesas, parrilla argentina y opciones veganas), horarios reales y reserva/domicilio directo a WhatsApp.</p>
+        <div class="card-meta">Av. Cra. 70 #55-17 · WhatsApp directo</div>
+        <a class="btn" href="./manduca-gourmet/">Ver demo en vivo →</a>
+      </article>
+
+      <article class="card">
+        <span class="card-tag">Barbería · Medellín, Laureles (ES)</span>
+        <h2>Barbershop Osiris</h2>
+        <p>Catálogo de cortes y barba con reservador rápido que arma automáticamente el mensaje de cita por WhatsApp.</p>
+        <div class="card-meta">Cra. 74 #40-50, Primer Parque de Laureles</div>
+        <a class="btn" href="./barbershop-osiris/">Ver demo en vivo →</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Demos interactivas listas para conectar a dominio propio. Optimización móvil y velocidad garantizada.
+    </div>
+  </footer>
+</body>
+</html>
