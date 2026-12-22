@@ -3,377 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manduca Gourmet | Gastrobar, Parrilla Argentina y Hamburguesas en Bogotá</title>
-  <meta name="description" content="Manduca Gourmet en Bogotá (Av. Cra. 70 #55-17). Hamburguesas artesanales, cortes de carne argentinos y opciones vegetarianas y veganas. Reserva o pide por WhatsApp.">
+  <title>Manduca Gourmet — Gastrobar, Parrilla Argentina y Hamburguesas en Bogotá</title>
+  <meta name="description" content="Manduca Gourmet en Av. Carrera 70 #55-17, Bogotá. Hamburguesas artesanales, cortes argentinos a la parrilla y opciones vegetarianas y veganas. Reserva o pide por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #110d0b;
-      --surface: #1b1411;
-      --surface-2: #241b17;
-      --border: #362822;
-      --text: #fbf6f2;
-      --muted: #c2b0a4;
-      --accent: #ea580c;
-      --accent-bright: #fb923c;
-      --wa: #22c55e;
-      --radius: 16px;
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --bg: #0f0b09; --surface: #18120e; --border: rgba(251, 244, 236, 0.12); --border-strong: rgba(251, 244, 236, 0.24);
+      --text: #fbf6f0; --muted: #c2b1a3; --accent: #ea580c; --accent-hover: #fb923c; --wa: #22c55e; --wa-hover: #4ade80;
+      --font-serif: "Cormorant Garamond", Georgia, serif; --font-sans: "Plus Jakarta Sans", system-ui, sans-serif; --radius: 20px;
     }
-
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-inline-size: 100%; block-size: auto; }
+    .container { inline-size: min(1180px, 100% - 2.5rem); margin-inline: auto; }
 
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    .container {
-      inline-size: min(1100px, 100% - 2rem);
-      margin-inline: auto;
-    }
-
-    .demo-banner {
-      background: linear-gradient(90deg, #c2410c, #ea580c);
-      color: #fff7ed;
-      text-align: center;
-      padding: 0.55rem 1rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    header {
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 20;
-      background: rgba(17, 13, 11, 0.9);
-      backdrop-filter: blur(10px);
-      border-block-end: 1px solid var(--border);
-    }
-
-    .nav-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-block: 1rem;
-    }
-
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .brand span { color: var(--accent-bright); }
-
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      align-items: center;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
+    header { position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 40; background: linear-gradient(180deg, rgba(15,11,9,0.92) 0%, rgba(15,11,9,0.5) 75%, transparent 100%); backdrop-filter: blur(10px); border-block-end: 1px solid rgba(251,244,236,0.06); }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.1rem; }
+    .brand { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 700; color: var(--text); text-decoration: none; }
+    .brand span { font-style: italic; color: var(--accent-hover); font-weight: 500; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 2rem; }
+    nav a { color: rgba(251,246,240,0.82); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
     nav a:hover, nav a:focus-visible { color: var(--text); }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.85rem 1.3rem;
-      border-radius: 10px;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-      font-size: 0.95rem;
-      transition: transform 0.15s ease, opacity 0.2s ease, border-color 0.2s ease;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.9rem 1.55rem; border-radius: 999px; font-weight: 700; font-size: 0.92rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease; }
+    .btn-wa { background: var(--wa); color: #052e16; }
+    .btn-wa:hover, .btn-wa:focus-visible { background: var(--wa-hover); transform: translateY(-2px); }
+    .btn-outline { background: rgba(15,11,9,0.48); color: var(--text); border-color: var(--border-strong); backdrop-filter: blur(8px); }
+    .btn-outline:hover, .btn-outline:focus-visible { border-color: var(--accent-hover); }
 
-    .btn-wa {
-      background: var(--wa);
-      color: #052e16;
-    }
+    .hero { position: relative; min-block-size: min(94dvh, 880px); display: grid; align-items: end; padding-block: 7rem clamp(3.5rem, 8vw, 5.5rem); overflow: clip; }
+    .hero-media { position: absolute; inset: 0; z-index: 0; }
+    .hero-media img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center; filter: brightness(0.65) contrast(1.08); }
+    .hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,11,9,0.5) 0%, rgba(15,11,9,0.18) 40%, rgba(15,11,9,0.96) 98%), linear-gradient(90deg, rgba(15,11,9,0.88) 0%, rgba(15,11,9,0.38) 55%, transparent 100%); }
+    .hero-content { position: relative; z-index: 1; max-inline-size: 680px; }
 
-    .btn-accent {
-      background: var(--accent);
-      color: #fff7ed;
-    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-hover); margin-block-end: 1.1rem; }
+    .eyebrow::before { content: ""; inline-size: 26px; block-size: 1px; background: var(--accent-hover); }
+    h1 { font-family: var(--font-serif); font-size: clamp(2.75rem, 1.8rem + 3.8vw, 4.9rem); font-weight: 600; line-height: 0.99; margin-block: 0 1.2rem; }
+    h1 em { font-style: italic; color: var(--accent-hover); font-weight: 500; }
+    .hero-lead { font-size: clamp(1rem, 0.94rem + 0.35vw, 1.15rem); color: rgba(251,246,240,0.84); max-inline-size: 50ch; margin-block: 0 2rem; }
 
-    .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: var(--border);
-    }
+    .metrics { margin-block-start: 2.75rem; padding-block-start: 1.5rem; border-block-start: 1px solid rgba(251,246,240,0.15); display: flex; flex-wrap: wrap; gap: 2.25rem; }
+    .metric strong { display: block; font-family: var(--font-serif); font-size: 1.65rem; line-height: 1.1; }
+    .metric span { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
 
-    .btn:hover, .btn:focus-visible {
-      transform: translateY(-1px);
-      opacity: 0.94;
-    }
+    section { padding-block: clamp(4rem, 8vw, 6rem); }
+    h2 { font-family: var(--font-serif); font-size: clamp(2.1rem, 1.4rem + 2.2vw, 3.25rem); font-weight: 600; line-height: 1.06; margin-block: 0 0.9rem; }
 
-    .hero {
-      padding-block: clamp(3rem, 7vw, 5.5rem);
-      background:
-        radial-gradient(circle at 80% 15%, rgba(234, 88, 12, 0.2), transparent 45%),
-        radial-gradient(circle at 10% 90%, rgba(251, 146, 60, 0.1), transparent 45%);
-    }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-block-end: 2.5rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .filter-btn { padding: 0.6rem 1.15rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted); font-weight: 600; cursor: pointer; font-size: 0.88rem; }
+    .filter-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
-      gap: 2.25rem;
-      align-items: center;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(234, 88, 12, 0.15);
-      border: 1px solid rgba(251, 146, 60, 0.35);
-      color: var(--accent-bright);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-block-end: 1rem;
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.5rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-block: 0 1rem;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: clamp(1rem, 0.92rem + 0.4vw, 1.15rem);
-      margin-block: 0 1.75rem;
-      max-inline-size: 52ch;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      display: grid;
-      gap: 1.15rem;
-    }
-
-    .info-card h2 {
-      margin: 0;
-      font-size: 1.3rem;
-    }
-
-    .hours-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.5rem;
-      font-size: 0.95rem;
-    }
-
-    .hours-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-block-end: 0.45rem;
-      border-block-end: 1px dashed var(--border);
-    }
-
-    .hours-list span:first-child { color: var(--muted); }
-
-    section { padding-block: clamp(2.75rem, 6vw, 4.25rem); }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: end;
-      gap: 1rem;
-      margin-block-end: 2rem;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.3rem);
-      margin: 0 0 0.35rem;
-    }
-
-    .section-head p { margin: 0; color: var(--muted); }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .filter-btn {
-      padding: 0.55rem 1rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .filter-btn[aria-pressed="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff7ed;
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .dish {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 1.5rem; }
+    .dish { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.85rem; display: flex; flex-direction: column; gap: 0.7rem; transition: border-color 0.2s ease, transform 0.2s ease; }
+    .dish:hover { border-color: rgba(251, 146, 60, 0.45); transform: translateY(-3px); }
     .dish[hidden] { display: none; }
-
-    .dish-cat {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-bright);
-      font-weight: 700;
-    }
-
-    .dish h3 { margin: 0; font-size: 1.18rem; }
-
-    .dish p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.93rem;
-      flex: 1;
-    }
-
-    .dish-cta {
-      margin-block-start: 0.5rem;
-      color: var(--wa);
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-    }
-
+    .dish-cat { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-hover); font-weight: 700; }
+    .dish h3 { font-family: var(--font-serif); font-size: 1.65rem; margin: 0; line-height: 1.15; }
+    .dish p { margin: 0; color: var(--muted); font-size: 0.93rem; flex: 1; }
+    .dish-cta { margin-block-start: 0.5rem; color: var(--wa-hover); font-weight: 700; font-size: 0.9rem; text-decoration: none; }
     .dish-cta:hover { text-decoration: underline; }
 
-    .reserve-box {
-      background: linear-gradient(135deg, var(--surface), var(--surface-2));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: clamp(1.5rem, 4vw, 2.5rem);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-      gap: 1.75rem;
-      align-items: center;
-    }
+    .band { background: var(--surface); border-block: 1px solid var(--border); }
+    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 3rem; align-items: start; }
 
-    .reserve-form {
-      display: grid;
-      gap: 0.9rem;
-    }
+    .hours-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0.65rem; font-size: 0.95rem; }
+    .hours-list li { display: flex; justify-content: space-between; gap: 1rem; padding-block-end: 0.55rem; border-block-end: 1px dashed var(--border); }
+    .hours-list span:first-child { color: var(--muted); }
 
-    .reserve-form label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-block-end: 0.35rem;
-      color: #e7d7cc;
-    }
+    .form-box { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 22px; padding: clamp(1.75rem, 4vw, 2.4rem); }
+    .field { margin-block-end: 1.1rem; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-block-end: 0.4rem; }
+    .field select, .field input { inline-size: 100%; padding: 0.85rem 1rem; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; }
 
-    .reserve-form input,
-    .reserve-form select {
-      inline-size: 100%;
-      padding: 0.75rem 0.9rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font: inherit;
-    }
+    footer { padding-block: 2.5rem; color: var(--muted); font-size: 0.88rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .footer-inner a { color: var(--accent-hover); text-decoration: none; font-weight: 600; }
 
-    footer {
-      border-block-start: 1px solid var(--border);
-      padding-block: 2rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .footer-inner a {
-      color: var(--accent-bright);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .btn { transition: none; }
-    }
+    @media (max-width: 680px) { nav li:not(:last-child) { display: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .dish { transition: none; } .dish:hover { transform: none; } }
   </style>
 </head>
 <body>
-  <div class="demo-banner">
-    Propuesta interactiva creada para Manduca Gourmet · Av. Cra. 70 #55-17, Bogotá
-  </div>
-
   <header>
     <div class="container nav-bar">
       <a class="brand" href="#inicio">Manduca <span>Gourmet</span></a>
       <nav aria-label="Principal">
         <ul>
           <li><a href="#carta">Carta</a></li>
-          <li><a href="#horarios">Horarios</a></li>
-          <li><a href="#reservar">Reservar</a></li>
-          <li>
-            <a class="btn btn-wa" href="https://wa.me/573118374594?text=Hola%20Manduca%20Gourmet%2C%20quiero%20hacer%20un%20pedido%20o%20reserva" target="_blank" rel="noopener">
-              WhatsApp Directo
-            </a>
-          </li>
+          <li><a href="#reservar">Horarios y Reservas</a></li>
+          <li><a class="btn btn-wa" href="https://wa.me/573118374594?text=Hola%20Manduca%20Gourmet%2C%20quiero%20hacer%20un%20pedido%20o%20reserva" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
       </nav>
     </div>
@@ -381,43 +104,34 @@
 
   <main id="inicio">
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="tag">Gastrobar · Parrilla Argentina · Bogotá</span>
-          <h1>Cortes argentinos, hamburguesas artesanales y sabor sin afán.</h1>
-          <p>
-            Desde nuestra clásica hamburguesa Jack Daniel's hasta cortes a la parrilla y opciones vegetarianas y veganas. Ven a vivir el ambiente gastrobar o pide a domicilio directo por WhatsApp.
+      <div class="hero-media">
+        <img src="./hero.jpg" alt="Hamburguesa artesanal Manduca Gourmet con queso fundido y pan brioche" width="1600" height="900" fetchpriority="high">
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Av. Carrera 70 #55-17 · Bogotá</span>
+          <h1>Cortes argentinos, hamburguesas de autor y <em>fuego lento</em>.</h1>
+          <p class="hero-lead">
+            Desde nuestra icónica hamburguesa Jack Daniel's hasta cortes a la parrilla y opciones vegetarianas y veganas. Vive el ambiente gastrobar o pide a domicilio directo por WhatsApp.
           </p>
-          <div class="cta-row">
-            <a class="btn btn-wa" href="https://wa.me/573118374594?text=Hola%20Manduca%20Gourmet%2C%20quiero%20pedir%20a%20domicilio" target="_blank" rel="noopener">
-              Pedir por WhatsApp →
-            </a>
-            <a class="btn btn-ghost" href="#carta">Explorar destacados</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.9rem;">
+            <a class="btn btn-wa" href="https://wa.me/573118374594?text=Hola%20Manduca%20Gourmet%2C%20quiero%20pedir%20a%20domicilio" target="_blank" rel="noopener">Pedir por WhatsApp →</a>
+            <a class="btn btn-outline" href="#carta">Explorar la carta</a>
+          </div>
+          <div class="metrics">
+            <div class="metric"><strong>Parrilla</strong><span>Cortes Argentinos</span></div>
+            <div class="metric"><strong>Artesanal</strong><span>Hamburguesas &amp; Veggie</span></div>
+            <div class="metric"><strong>Bogotá</strong><span>Av. Cra. 70 #55-17</span></div>
           </div>
         </div>
-
-        <aside class="info-card" id="horarios" aria-label="Ubicación y horarios">
-          <h2>Visítanos en Bogotá</h2>
-          <p style="margin: 0; color: var(--muted);">
-            <strong style="color: var(--text);">Av. Carrera 70 #55-17</strong><br>
-            Reservas y domicilios: +57 311 837 4594
-          </p>
-          <ul class="hours-list">
-            <li><span>Lunes y Martes</span><strong>12:00 m. – 8:00 p.m.</strong></li>
-            <li><span>Miércoles y Jueves</span><strong>12:00 m. – 9:00 p.m.</strong></li>
-            <li><span>Viernes y Sábados</span><strong>12:00 m. – 12:00 a.m.</strong></li>
-            <li><span>Domingos</span><strong>12:00 m. – 6:00 p.m.</strong></li>
-          </ul>
-          <a class="btn btn-accent" href="#reservar">Apartar mesa en 30 segundos</a>
-        </aside>
       </div>
     </section>
 
     <section id="carta" class="container">
       <div class="section-head">
         <div>
-          <h2>Favoritos de la Casa</h2>
-          <p>Filtra por categoría y pide directo al WhatsApp con un toque.</p>
+          <span class="eyebrow">Favoritos de la Casa</span>
+          <h2>Una carta pensada para compartir sin afán.</h2>
         </div>
         <div class="filters" role="group" aria-label="Filtrar carta">
           <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Todos</button>
@@ -434,54 +148,56 @@
           <p>Carne artesanal a la parrilla glaseada con salsa de la casa estilo Jack Daniel's, queso fundido y pan brioche tostado.</p>
           <a class="dish-cta" href="https://wa.me/573118374594?text=Hola%20Manduca%2C%20quiero%20pedir%20la%20Hamburguesa%20Jack%20Daniel's" target="_blank" rel="noopener">Pedir por WhatsApp →</a>
         </article>
-
         <article class="dish" data-cat="parrilla">
           <span class="dish-cat">Parrilla Argentina</span>
           <h3>Cortes Argentinos al Carbón</h3>
-          <p>Selección de cortes madurados al término perfecto, acompañados de chimichurri artesanal y guarnición de la casa.</p>
+          <p>Cortes seleccionados al término exacto, acompañados de chimichurri artesanal y guarnición de la casa.</p>
           <a class="dish-cta" href="https://wa.me/573118374594?text=Hola%20Manduca%2C%20quiero%20consultar%20los%20cortes%20argentinos%20de%20hoy" target="_blank" rel="noopener">Consultar cortes de hoy →</a>
         </article>
-
         <article class="dish" data-cat="burgers">
           <span class="dish-cat">Gastrobar</span>
           <h3>Clásica Manduca Gourmet</h3>
           <p>Blend de carne jugosa, vegetales frescos, salsa secreta de la casa y papas artesanales crujientes.</p>
           <a class="dish-cta" href="https://wa.me/573118374594?text=Hola%20Manduca%2C%20quiero%20pedir%20la%20Hamburguesa%20Cl%C3%A1sica%20Manduca" target="_blank" rel="noopener">Pedir por WhatsApp →</a>
         </article>
-
         <article class="dish" data-cat="veggie">
           <span class="dish-cat">Opción Veggie / Vegana</span>
           <h3>Selección Vegetariana &amp; Vegana</h3>
-          <p>Platos y hamburguesas vegetales llenas de sabor pensadas para que todos disfruten en la misma mesa.</p>
+          <p>Platos y hamburguesas vegetales llenas de sabor para que todos disfruten en la misma mesa.</p>
           <a class="dish-cta" href="https://wa.me/573118374594?text=Hola%20Manduca%2C%20quiero%20ver%20las%20opciones%20vegetarianas%20y%20veganas" target="_blank" rel="noopener">Preguntar opciones veggie →</a>
         </article>
       </div>
     </section>
 
-    <section id="reservar" class="container">
-      <div class="reserve-box">
+    <section id="reservar" class="band">
+      <div class="container split">
         <div>
-          <span class="tag">Sin esperas</span>
-          <h2 style="margin-block: 0 0.75rem; font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.2rem);">Reserva tu mesa o agenda tu domicilio</h2>
-          <p style="margin: 0; color: var(--muted);">
-            Completa estos datos y se abrirá tu WhatsApp con el mensaje ya listo para confirmar al instante con nuestro equipo.
-          </p>
+          <span class="eyebrow">Visítanos en Bogotá</span>
+          <h2>Horarios y reservas directas sin esperas.</h2>
+          <p style="color: var(--muted);">Av. Carrera 70 #55-17 · WhatsApp: +57 311 837 4594</p>
+          <ul class="hours-list">
+            <li><span>Lunes y Martes</span><strong>12:00 m. – 8:00 p.m.</strong></li>
+            <li><span>Miércoles y Jueves</span><strong>12:00 m. – 9:00 p.m.</strong></li>
+            <li><span>Viernes y Sábados</span><strong>12:00 m. – 12:00 a.m.</strong></li>
+            <li><span>Domingos</span><strong>12:00 m. – 6:00 p.m.</strong></li>
+          </ul>
         </div>
-
-        <form class="reserve-form" id="wa-reserve-form">
-          <div>
-            <label for="tipo">¿Qué deseas hacer?</label>
-            <select id="tipo" name="tipo">
-              <option value="Reservar una mesa">Reservar una mesa en el local</option>
-              <option value="Hacer un pedido a domicilio">Hacer un pedido a domicilio</option>
-            </select>
-          </div>
-          <div>
-            <label for="personas">Número de personas / detalle</label>
-            <input id="personas" name="personas" type="text" placeholder="Ej. 4 personas hoy a las 7:30 p.m.">
-          </div>
-          <button class="btn btn-wa" type="submit">Confirmar por WhatsApp →</button>
-        </form>
+        <aside class="form-box" aria-label="Reserva o domicilio por WhatsApp">
+          <form id="wa-reserve-form">
+            <div class="field">
+              <label for="tipo">¿Qué deseas hacer?</label>
+              <select id="tipo" name="tipo">
+                <option value="Reservar una mesa">Reservar una mesa en el local</option>
+                <option value="Hacer un pedido a domicilio">Hacer un pedido a domicilio</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="personas">Personas / Detalle</label>
+              <input id="personas" name="personas" type="text" placeholder="Ej. 4 personas hoy a las 7:30 p.m.">
+            </div>
+            <button class="btn btn-wa" type="submit" style="inline-size: 100%;">Confirmar por WhatsApp →</button>
+          </form>
+        </aside>
       </div>
     </section>
   </main>
@@ -489,16 +205,13 @@
   <footer>
     <div class="container footer-inner">
       <div>© Manduca Gourmet · Av. Carrera 70 #55-17, Bogotá</div>
-      <div>
-        <a href="https://www.instagram.com/_manducagourmet_/" target="_blank" rel="noopener">@_manducagourmet_</a>
-      </div>
+      <div><a href="https://www.instagram.com/_manducagourmet_/" target="_blank" rel="noopener">@_manducagourmet_</a></div>
     </div>
   </footer>
 
   <script>
     const filterButtons = document.querySelectorAll(".filter-btn");
     const dishes = document.querySelectorAll(".dish");
-
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const selected = btn.dataset.filter;
