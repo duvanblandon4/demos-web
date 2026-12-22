@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R Stud Plumbing — Emergency Plumbing &amp; Drain Cleaning in Northeast Florida</title>
+  <meta name="description" content="Reliable emergency plumbing, drain cleaning, water heater service, and repairs in Clay County & Jacksonville, FL. Request fast dispatch from R Stud Plumbing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#080b10; --surface:#111722; --border:rgba(255,255,255,0.1); --border-strong:rgba(255,255,255,0.22); --text:#f8fafc; --muted:#94a3b8; --accent:#0ea5e9; --accent-hover:#38bdf8; --font-display:"Space Grotesk",system-ui,sans-serif; --font-sans:"Inter",system-ui,sans-serif; --radius:18px; }
+    *, *::before, *::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+    img { display:block; max-inline-size:100%; block-size:auto; }
+    .container { inline-size:min(1180px, 100% - 2.5rem); margin-inline:auto; }
+    header { position:fixed; inset-block-start:0; inset-inline:0; z-index:40; background:linear-gradient(180deg, rgba(8,11,16,0.92) 0%, rgba(8,11,16,0.5) 75%, transparent 100%); backdrop-filter:blur(10px); border-block-end:1px solid rgba(255,255,255,0.06); }
+    .nav-bar { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding-block:1.1rem; }
+    .brand { font-family:var(--font-display); font-size:1.25rem; font-weight:700; color:var(--text); text-decoration:none; text-transform:uppercase; letter-spacing:0.02em; }
+    .brand span { color:var(--accent-hover); }
+    nav ul { list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:2rem; }
+    nav a { color:rgba(248,250,252,0.82); text-decoration:none; font-size:0.9rem; font-weight:500; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:0.9rem 1.55rem; border-radius:10px; font-family:var(--font-display); font-weight:700; font-size:0.92rem; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform 0.2s ease, background 0.2s ease; }
+    .btn-primary { background:var(--accent); color:#041522; }
+    .btn-primary:hover { background:var(--accent-hover); transform:translateY(-2px); }
+    .btn-outline { background:rgba(8,11,16,0.5); color:var(--text); border-color:var(--border-strong); backdrop-filter:blur(8px); }
+    .hero { position:relative; min-block-size:min(94dvh, 860px); display:grid; align-items:end; padding-block:7rem clamp(3.5rem, 8vw, 5.5rem); overflow:clip; }
+    .hero-media { position:absolute; inset:0; z-index:0; }
+    .hero-media img { inline-size:100%; block-size:100%; object-fit:cover; filter:brightness(0.58) contrast(1.08); }
+    .hero-media::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,11,16,0.5) 0%, rgba(8,11,16,0.18) 40%, rgba(8,11,16,0.96) 98%), linear-gradient(90deg, rgba(8,11,16,0.9) 0%, rgba(8,11,16,0.36) 55%, transparent 100%); }
+    .hero-content { position:relative; z-index:1; max-inline-size:680px; }
+    .eyebrow { display:inline-block; font-family:var(--font-display); font-size:0.78rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent-hover); margin-block-end:1rem; }
+    h1 { font-family:var(--font-display); font-size:clamp(2.55rem, 1.7rem + 3.5vw, 4.6rem); font-weight:700; line-height:1.02; letter-spacing:-0.03em; margin-block:0 1.2rem; }
+    .hero-lead { font-size:clamp(1rem, 0.94rem + 0.35vw, 1.15rem); color:rgba(248,250,252,0.84); max-inline-size:50ch; margin-block:0 2rem; }
+    section { padding-block:clamp(4rem, 8vw, 6rem); }
+    h2 { font-family:var(--font-display); font-size:clamp(1.95rem, 1.4rem + 2vw, 3rem); line-height:1.08; margin-block:0 1rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem; margin-block-start:2.5rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; }
+    .card h3 { font-family:var(--font-display); font-size:1.28rem; margin:0 0 0.5rem; }
+    .card p { margin:0; color:var(--muted); font-size:0.93rem; }
+    .band { background:var(--surface); border-block:1px solid var(--border); }
+    .split { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:3rem; align-items:start; }
+    .form-box { background:var(--bg); border:1px solid var(--border-strong); border-radius:22px; padding:clamp(1.75rem, 4vw, 2.4rem); }
+    .field { margin-block-end:1.1rem; }
+    .field label { display:block; font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-block-end:0.4rem; }
+    .field select, .field input { inline-size:100%; padding:0.85rem 1rem; border-radius:10px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font:inherit; }
+    footer { padding-block:2.5rem; color:var(--muted); font-size:0.88rem; }
+    .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
+    .footer-inner a { color:var(--accent-hover); text-decoration:none; font-weight:600; }
+    @media (max-width:680px) { nav li:not(:last-child) { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#top">R Stud <span>Plumbing</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#dispatch">Request Service</a></li>
+          <li><a class="btn btn-primary" href="#dispatch">Get Estimate</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media"><img src="./hero.jpg" alt="Plumbing pipe installation and repair service in Northeast Florida" width="1600" height="900" fetchpriority="high"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Clay County &amp; Jacksonville, FL · Fast Local Plumbing</span>
+          <h1>Honest plumbing &amp; drain service done right the first time.</h1>
+          <p class="hero-lead">Emergency leak repairs, stubborn drain clearing, water heaters, and residential plumbing across Northeast Florida—clear upfront pricing and fast response.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.9rem;">
+            <a class="btn btn-primary" href="#dispatch">Request Service Now →</a>
+            <a class="btn btn-outline" href="#services">View Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="services" class="container">
+      <span class="eyebrow">Core Plumbing Services</span>
+      <h2>Reliable diagnostics &amp; clean workmanship.</h2>
+      <div class="grid">
+        <article class="card"><h3>Emergency Leak &amp; Pipe Repair</h3><p>Rapid leak detection, burst pipe repairs, and fixture replacements to protect your home.</p></article>
+        <article class="card"><h3>Drain Cleaning &amp; Clearing</h3><p>Kitchen, bath, and main sewer line clearing without harsh chemicals or mess left behind.</p></article>
+        <article class="card"><h3>Water Heaters &amp; Fixtures</h3><p>Tank and tankless water heater repairs, installs, toilets, faucets, and garbage disposals.</p></article>
+      </div>
+    </section>
+    <section id="dispatch" class="band">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Schedule or Emergency Dispatch</span>
+          <h2>Tell us what's going on in your home.</h2>
+          <p style="color:var(--muted); max-inline-size:46ch;">Serving Clay County, Jacksonville, Orange Park, and Northeast Florida. Fill out the quick details below to send a priority service request.</p>
+        </div>
+        <aside class="form-box">
+          <form id="plumb-form">
+            <div class="field">
+              <label for="issue">Issue Type</label>
+              <select id="issue" name="issue">
+                <option value="Emergency Leak / Burst Pipe">Emergency Leak / Burst Pipe</option>
+                <option value="Clogged Drain / Sewer">Clogged Drain / Sewer</option>
+                <option value="Water Heater Repair / Install">Water Heater Repair / Install</option>
+                <option value="Fixture / General Plumbing">Fixture / General Plumbing</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="city">Area / ZIP Code</label>
+              <input id="city" name="city" type="text" placeholder="e.g. Orange Park, Middleburg, Jacksonville">
+            </div>
+            <div class="field">
+              <label for="notes">Brief Details</label>
+              <input id="notes" name="notes" type="text" placeholder="e.g. Kitchen sink backing up today">
+            </div>
+            <button class="btn btn-primary" type="submit" style="inline-size:100%;">Send Service Request →</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>© R Stud Plumbing · Northeast Florida</div>
+      <div><a href="mailto:rstudplumbing@gmail.com">rstudplumbing@gmail.com</a></div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("plumb-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const issue = document.getElementById("issue").value;
+      const city = document.getElementById("city").value.trim() || "Northeast FL";
+      const notes = document.getElementById("notes").value.trim() || "Need availability";
+      const s = encodeURIComponent(`Plumbing Service Request: ${issue} (${city})`);
+      const b = encodeURIComponent(`Hi R Stud Plumbing,\n\nI need help with:\n- Issue: ${issue}\n- Location: ${city}\n- Details: ${notes}\n\nWhat is your earliest availability?`);
+      window.location.href = `mailto:rstudplumbing@gmail.com?subject=${s}&body=${b}`;
+    });
+  </script>
+</body>
+</html>

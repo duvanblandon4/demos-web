@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Allen Homes — Roofing, Siding &amp; Residential Construction in East Texas</title>
+  <meta name="description" content="Trusted residential construction, roofing, siding, fencing, and property clean-up across East Texas by Allen Homes. Request a free estimate.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0c0e11; --surface:#151920; --border:rgba(255,255,255,0.1); --border-strong:rgba(255,255,255,0.22); --text:#f8fafc; --muted:#9ca3af; --accent:#d97706; --accent-hover:#f59e0b; --font-display:"Space Grotesk",system-ui,sans-serif; --font-sans:"Inter",system-ui,sans-serif; --radius:18px; }
+    *, *::before, *::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+    img { display:block; max-inline-size:100%; block-size:auto; }
+    .container { inline-size:min(1180px, 100% - 2.5rem); margin-inline:auto; }
+    header { position:fixed; inset-block-start:0; inset-inline:0; z-index:40; background:linear-gradient(180deg, rgba(12,14,17,0.92) 0%, rgba(12,14,17,0.5) 75%, transparent 100%); backdrop-filter:blur(10px); border-block-end:1px solid rgba(255,255,255,0.06); }
+    .nav-bar { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding-block:1.1rem; }
+    .brand { font-family:var(--font-display); font-size:1.25rem; font-weight:700; color:var(--text); text-decoration:none; text-transform:uppercase; letter-spacing:0.03em; }
+    .brand span { color:var(--accent-hover); }
+    nav ul { list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:2rem; }
+    nav a { color:rgba(248,250,252,0.82); text-decoration:none; font-size:0.9rem; font-weight:500; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:0.9rem 1.55rem; border-radius:10px; font-family:var(--font-display); font-weight:700; font-size:0.92rem; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform 0.2s ease, background 0.2s ease; }
+    .btn-primary { background:var(--accent-hover); color:#180f02; }
+    .btn-primary:hover { transform:translateY(-2px); opacity:0.95; }
+    .btn-outline { background:rgba(12,14,17,0.5); color:var(--text); border-color:var(--border-strong); backdrop-filter:blur(8px); }
+    .hero { position:relative; min-block-size:min(94dvh, 880px); display:grid; align-items:end; padding-block:7rem clamp(3.5rem, 8vw, 5.5rem); overflow:clip; }
+    .hero-media { position:absolute; inset:0; z-index:0; }
+    .hero-media img { inline-size:100%; block-size:100%; object-fit:cover; filter:brightness(0.62) contrast(1.06); }
+    .hero-media::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,14,17,0.5) 0%, rgba(12,14,17,0.18) 40%, rgba(12,14,17,0.96) 98%), linear-gradient(90deg, rgba(12,14,17,0.88) 0%, rgba(12,14,17,0.36) 55%, transparent 100%); }
+    .hero-content { position:relative; z-index:1; max-inline-size:680px; }
+    .eyebrow { display:inline-block; font-family:var(--font-display); font-size:0.78rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent-hover); margin-block-end:1rem; }
+    h1 { font-family:var(--font-display); font-size:clamp(2.55rem, 1.7rem + 3.5vw, 4.6rem); font-weight:700; line-height:1.02; letter-spacing:-0.03em; margin-block:0 1.2rem; }
+    .hero-lead { font-size:clamp(1rem, 0.94rem + 0.35vw, 1.15rem); color:rgba(248,250,252,0.84); max-inline-size:50ch; margin-block:0 2rem; }
+    section { padding-block:clamp(4rem, 8vw, 6rem); }
+    h2 { font-family:var(--font-display); font-size:clamp(1.95rem, 1.4rem + 2vw, 3rem); line-height:1.08; margin-block:0 1rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem; margin-block-start:2.5rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; }
+    .card h3 { font-family:var(--font-display); font-size:1.28rem; margin:0 0 0.5rem; }
+    .card p { margin:0; color:var(--muted); font-size:0.93rem; }
+    .band { background:var(--surface); border-block:1px solid var(--border); }
+    .split { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:3rem; align-items:start; }
+    .form-box { background:var(--bg); border:1px solid var(--border-strong); border-radius:22px; padding:clamp(1.75rem, 4vw, 2.4rem); }
+    .field { margin-block-end:1.1rem; }
+    .field label { display:block; font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-block-end:0.4rem; }
+    .field select, .field input { inline-size:100%; padding:0.85rem 1rem; border-radius:10px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font:inherit; }
+    footer { padding-block:2.5rem; color:var(--muted); font-size:0.88rem; }
+    .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
+    .footer-inner a { color:var(--accent-hover); text-decoration:none; font-weight:600; }
+    @media (max-width:680px) { nav li:not(:last-child) { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#top">Allen <span>Homes</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#estimate">Free Estimate</a></li>
+          <li><a class="btn btn-primary" href="#estimate">Request Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media"><img src="./hero.jpg" alt="Modern residential home exterior with architectural roof and siding" width="1600" height="900" fetchpriority="high"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">East Texas · Roofing, Siding &amp; Residential Contracting</span>
+          <h1>Craftsmanship built to protect your East Texas home.</h1>
+          <p class="hero-lead">Roofing replacements, exterior siding, custom fencing, residential remodels, and property clean-up—delivered on schedule with straightforward local estimates.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.9rem;">
+            <a class="btn btn-primary" href="#estimate">Schedule a Free Estimate →</a>
+            <a class="btn btn-outline" href="#services">View Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="services" class="container">
+      <span class="eyebrow">Residential Services</span>
+      <h2>One reliable East Texas crew for your entire exterior.</h2>
+      <div class="grid">
+        <article class="card"><h3>Roofing &amp; Storm Repair</h3><p>Full shingle and metal roof replacements, leak repairs, and honest roof inspections.</p></article>
+        <article class="card"><h3>Siding &amp; Exterior Remodels</h3><p>Durable siding installations, trim work, and residential construction upgrades.</p></article>
+        <article class="card"><h3>Fencing &amp; Property Clean-Up</h3><p>Wood and metal privacy fences plus full job-site and property haul-away clean-up.</p></article>
+      </div>
+    </section>
+    <section id="estimate" class="band">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Free On-Site Estimate</span>
+          <h2>Tell us about your East Texas project.</h2>
+          <p style="color:var(--muted); max-inline-size:46ch;">Pick your project type and town below to send your estimate request directly to Allen Homes.</p>
+        </div>
+        <aside class="form-box">
+          <form id="allen-form">
+            <div class="field">
+              <label for="project">Project Type</label>
+              <select id="project" name="project">
+                <option value="Roofing / Roof Repair">Roofing / Roof Repair</option>
+                <option value="Siding / Exterior Upgrade">Siding / Exterior Upgrade</option>
+                <option value="Fencing Installation">Fencing Installation</option>
+                <option value="Residential Construction / Clean-Up">Residential Construction / Clean-Up</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="town">East Texas City / Town</label>
+              <input id="town" name="town" type="text" placeholder="e.g. Tyler, Longview, Lindale">
+            </div>
+            <div class="field">
+              <label for="details">Project Notes</label>
+              <input id="details" name="details" type="text" placeholder="e.g. Looking for a roof replacement quote">
+            </div>
+            <button class="btn btn-primary" type="submit" style="inline-size:100%;">Request Free Estimate →</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>© Allen Homes · East Texas</div>
+      <div><a href="mailto:allenhomestexas@gmail.com">allenhomestexas@gmail.com</a></div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("allen-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const p = document.getElementById("project").value;
+      const t = document.getElementById("town").value.trim() || "East Texas";
+      const d = document.getElementById("details").value.trim() || "Requesting an estimate";
+      const s = encodeURIComponent(`Project Estimate Request: ${p} (${t})`);
+      const b = encodeURIComponent(`Hi Allen Homes,\n\nI'd like a free estimate for:\n- Project: ${p}\n- Location: ${t}\n- Notes: ${d}\n\nWhen are you available to take a look?`);
+      window.location.href = `mailto:allenhomestexas@gmail.com?subject=${s}&body=${b}`;
+    });
+  </script>
+</body>
+</html>

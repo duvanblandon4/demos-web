@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steff Linero Beauty — Bridal &amp; Editorial Hair &amp; Makeup in Miami, FL</title>
+  <meta name="description" content="20+ years of luxury bridal, commercial, and red-carpet hair and makeup artistry in Miami, FL by Steff Linero Beauty. Check wedding date availability.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#faf7f5; --surface:#ffffff; --surface-warm:#f3ebe6; --border:rgba(46,32,29,0.12); --border-strong:rgba(46,32,29,0.24); --text:#281c1a; --muted:#6e5752; --accent:#8f4a4d; --accent-dark:#703739; --font-serif:"Cormorant Garamond",Georgia,serif; --font-sans:"Plus Jakarta Sans",system-ui,sans-serif; --radius:20px; }
+    *, *::before, *::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased; }
+    img { display:block; max-inline-size:100%; block-size:auto; }
+    .container { inline-size:min(1160px, 100% - 2.5rem); margin-inline:auto; }
+    header { position:sticky; inset-block-start:0; z-index:40; background:rgba(250,247,245,0.92); backdrop-filter:blur(12px); border-block-end:1px solid var(--border); }
+    .nav-bar { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding-block:1.1rem; }
+    .brand { font-family:var(--font-serif); font-size:1.7rem; font-weight:600; color:var(--text); text-decoration:none; }
+    .brand span { font-style:italic; color:var(--accent); font-weight:500; }
+    nav ul { list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:2rem; }
+    nav a { color:var(--muted); text-decoration:none; font-size:0.9rem; font-weight:600; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:0.9rem 1.65rem; border-radius:999px; font-weight:600; font-size:0.92rem; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform 0.2s ease, background 0.2s ease; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { background:var(--accent-dark); transform:translateY(-2px); }
+    .btn-outline { background:transparent; color:var(--text); border-color:var(--border-strong); }
+    .hero { padding-block:clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 7vw, 5.5rem); }
+    .hero-split { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:clamp(2rem, 5vw, 4rem); align-items:center; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.6rem; font-size:0.76rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin-block-end:1.1rem; }
+    .eyebrow::before { content:""; inline-size:24px; block-size:1px; background:var(--accent); }
+    h1 { font-family:var(--font-serif); font-size:clamp(2.75rem, 1.7rem + 3.6vw, 4.7rem); font-weight:600; line-height:1.0; margin-block:0 1.25rem; }
+    h1 em { font-style:italic; color:var(--accent); font-weight:500; }
+    .hero-lead { font-size:clamp(1.02rem, 0.95rem + 0.3vw, 1.14rem); color:var(--muted); max-inline-size:46ch; margin-block:0 2rem; }
+    .hero-photo { border-radius:26px; overflow:clip; box-shadow:0 28px 65px rgba(40,28,26,0.12); aspect-ratio:4 / 3; }
+    .hero-photo img { inline-size:100%; block-size:100%; object-fit:cover; }
+    section { padding-block:clamp(3.5rem, 7vw, 5.5rem); }
+    h2 { font-family:var(--font-serif); font-size:clamp(2.1rem, 1.4rem + 2.2vw, 3.2rem); font-weight:600; line-height:1.08; margin-block:0 1rem; }
+    .warm-band { background:var(--surface-warm); border-block:1px solid var(--border); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; margin-block-start:2.5rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; }
+    .card h3 { font-family:var(--font-serif); font-size:1.6rem; margin:0 0 0.5rem; }
+    .card p { margin:0; color:var(--muted); font-size:0.94rem; }
+    .split { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:3rem; align-items:start; }
+    .form-box { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:clamp(1.75rem, 4vw, 2.5rem); box-shadow:0 24px 60px rgba(40,28,26,0.08); }
+    .field { margin-block-end:1.15rem; }
+    .field label { display:block; font-size:0.8rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); margin-block-end:0.45rem; }
+    .field select, .field input { inline-size:100%; padding:0.85rem 1rem; border-radius:12px; border:1px solid var(--border-strong); background:var(--bg); color:var(--text); font:inherit; }
+    footer { border-block-start:1px solid var(--border); padding-block:2.5rem; color:var(--muted); font-size:0.9rem; }
+    .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; }
+    .footer-inner a { color:var(--accent); text-decoration:none; font-weight:700; }
+    @media (max-width:680px) { nav li:not(:last-child) { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#top">Steff Linero <span>Beauty</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#inquire">Reserve Date</a></li>
+          <li><a class="btn btn-primary" href="#inquire">Book Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-split">
+        <div>
+          <span class="eyebrow">Miami, Florida · 20+ Years of Beauty Artistry</span>
+          <h1>Luminous bridal &amp; editorial beauty made to <em>last</em>.</h1>
+          <p class="hero-lead">Humidity-proof bridal glam, red-carpet styling, and commercial hair &amp; makeup across Miami—tailored to photograph effortlessly from ceremony to last dance.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.9rem;">
+            <a class="btn btn-primary" href="#inquire">Check Date Availability →</a>
+            <a class="btn btn-outline" href="#services">View Services</a>
+          </div>
+        </div>
+        <div class="hero-photo"><img src="./hero.jpg" alt="Luxury bridal hair and makeup styling in Miami" width="1600" height="900" fetchpriority="high"></div>
+      </div>
+    </section>
+    <section id="services" class="warm-band">
+      <div class="container">
+        <span class="eyebrow">Artistry Services</span>
+        <h2>Refined, camera-ready hair &amp; makeup in Miami.</h2>
+        <div class="grid">
+          <article class="card"><h3>Bridal &amp; Wedding Parties</h3><p>On-location bridal trials, wedding-day styling, and calm timeline coordination for brides and bridesmaids.</p></article>
+          <article class="card"><h3>Commercial &amp; Editorial</h3><p>Production-ready hair and skin prep for Miami brand campaigns, lookbooks, and TV appearances.</p></article>
+          <article class="card"><h3>Special Events &amp; Galas</h3><p>Soft glam or bold editorial finishes engineered for South Florida's climate.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="inquire" class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Date Inquiry</span>
+          <h2>Reserve your Miami wedding or event date.</h2>
+          <p style="color:var(--muted); max-inline-size:46ch;">Share your event date, Miami venue, and service needs below to receive availability and pricing directly from Steff.</p>
+        </div>
+        <aside class="form-box">
+          <form id="steff-form">
+            <div class="field">
+              <label for="svc">Service Needed</label>
+              <select id="svc" name="svc">
+                <option value="Bridal Hair & Makeup">Bridal Hair &amp; Makeup</option>
+                <option value="Bridal Party Glam">Bridal Party Glam</option>
+                <option value="Commercial / Editorial Shoot">Commercial / Editorial Shoot</option>
+                <option value="Special Event / Gala">Special Event / Gala</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ev-date">Event Date</label>
+              <input id="ev-date" name="ev-date" type="date">
+            </div>
+            <div class="field">
+              <label for="venue">Venue / Miami Area</label>
+              <input id="venue" name="venue" type="text" placeholder="e.g. Coral Gables, Miami Beach, Brickell">
+            </div>
+            <button class="btn btn-primary" type="submit" style="inline-size:100%;">Send Availability Inquiry →</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>© Steff Linero Beauty · Miami, FL</div>
+      <div><a href="mailto:stefflinerobeauty@gmail.com">stefflinerobeauty@gmail.com</a></div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("steff-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const sv = document.getElementById("svc").value;
+      const dt = document.getElementById("ev-date").value || "TBD";
+      const vn = document.getElementById("venue").value.trim() || "Miami";
+      const s = encodeURIComponent(`Beauty Inquiry: ${sv} (${dt})`);
+      const b = encodeURIComponent(`Hi Steff,\n\nI'd love to check your availability:\n- Service: ${sv}\n- Date: ${dt}\n- Venue / Area: ${vn}\n\nCould you share your rates and booking process?`);
+      window.location.href = `mailto:stefflinerobeauty@gmail.com?subject=${s}&body=${b}`;
+    });
+  </script>
+</body>
+</html>
