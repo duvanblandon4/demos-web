@@ -3,81 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rich Gonzalez Photography | Pensacola, FL Studio &amp; Portrait Photographer</title>
-  <meta name="description" content="Portraits, branding, weddings, and editorial photography in Pensacola, FL by Rich Gonzalez Photography. Check availability and book your session.">
+  <title>Rich Gonzalez Studio — Editorial &amp; Portrait Photography in Pensacola, FL</title>
+  <meta name="description" content="Editorial portraits, personal branding, couples, and studio photography in Pensacola, FL by Rich Gonzalez Photography.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0c0c0e;
-      --surface: #151519;
-      --surface-2: #1f1f25;
-      --border: #2e2e36;
-      --text: #fafaf9;
-      --muted: #a1a1aa;
-      --accent: #e5e5e5;
-      --radius: 14px;
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --font-serif: Georgia, "Times New Roman", serif;
+      --bg: #0b0b0d; --surface: #141418; --border: rgba(255,255,255,0.11); --border-strong: rgba(255,255,255,0.24);
+      --text: #faf9f6; --muted: #a1a1aa; --accent: #e7dec8;
+      --font-serif: "Cormorant Garamond", Georgia, serif; --font-sans: "Plus Jakarta Sans", system-ui, sans-serif; --radius: 18px;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.6; }
-    .container { inline-size: min(1080px, 100% - 2rem); margin-inline: auto; }
-    .demo-banner { background: #27272a; color: #f4f4f5; text-align: center; padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 600; border-block-end: 1px solid #3f3f46; }
-    header { position: sticky; inset-block-start: 0; z-index: 20; background: rgba(12, 12, 14, 0.92); backdrop-filter: blur(10px); border-block-end: 1px solid var(--border); }
-    .nav-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
-    .brand { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: 0.02em; }
-    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
-    nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-inline-size: 100%; block-size: auto; }
+    .container { inline-size: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+    header { position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 40; background: linear-gradient(180deg, rgba(11,11,13,0.9) 0%, rgba(11,11,13,0.45) 75%, transparent 100%); backdrop-filter: blur(10px); border-block-end: 1px solid rgba(255,255,255,0.06); }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.1rem; }
+    .brand { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; letter-spacing: 0.03em; color: var(--text); text-decoration: none; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 2rem; }
+    nav a { color: rgba(250,249,246,0.8); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
     nav a:hover, nav a:focus-visible { color: var(--text); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.85rem 1.4rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform 0.15s ease, opacity 0.2s ease; }
-    .btn-primary { background: var(--accent); color: #09090b; }
-    .btn:hover, .btn:focus-visible { transform: translateY(-1px); opacity: 0.92; }
-    .hero { padding-block: clamp(3rem, 7vw, 5.25rem); }
-    .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 2.25rem; align-items: center; }
-    .eyebrow { display: inline-block; padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-block-end: 1rem; }
-    h1 { font-family: var(--font-serif); font-size: clamp(2.15rem, 1.4rem + 2.6vw, 3.5rem); line-height: 1.08; margin-block: 0 1rem; }
-    .hero p { color: var(--muted); font-size: clamp(1rem, 0.92rem + 0.4vw, 1.15rem); margin-block: 0 1.75rem; max-inline-size: 50ch; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
-    .field { margin-block-end: 1rem; }
-    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-block-end: 0.35rem; color: #e4e4e7; }
-    .field select, .field input { inline-size: 100%; padding: 0.75rem 0.9rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; }
-    section { padding-block: clamp(2.75rem, 6vw, 4.25rem); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
-    .item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.45rem; }
-    .item h3 { font-family: var(--font-serif); margin: 0 0 0.45rem; font-size: 1.2rem; }
-    .item p { margin: 0; color: var(--muted); font-size: 0.93rem; }
-    footer { border-block-start: 1px solid var(--border); padding-block: 2rem; color: var(--muted); font-size: 0.9rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.9rem 1.65rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform 0.2s ease, opacity 0.2s ease; }
+    .btn-primary { background: var(--accent); color: #12110e; }
+    .btn-primary:hover, .btn-primary:focus-visible { transform: translateY(-2px); opacity: 0.94; }
+    .btn-outline { background: rgba(11,11,13,0.45); color: var(--text); border-color: var(--border-strong); backdrop-filter: blur(8px); }
+    .hero { position: relative; min-block-size: min(94dvh, 880px); display: grid; align-items: end; padding-block: 7rem clamp(3.5rem, 8vw, 5.5rem); overflow: clip; }
+    .hero-media { position: absolute; inset: 0; z-index: 0; }
+    .hero-media img { inline-size: 100%; block-size: 100%; object-fit: cover; filter: brightness(0.68) contrast(1.04); }
+    .hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,13,0.5) 0%, rgba(11,11,13,0.18) 40%, rgba(11,11,13,0.96) 98%), linear-gradient(90deg, rgba(11,11,13,0.86) 0%, rgba(11,11,13,0.34) 55%, transparent 100%); }
+    .hero-content { position: relative; z-index: 1; max-inline-size: 680px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-block-end: 1.1rem; }
+    .eyebrow::before { content: ""; inline-size: 26px; block-size: 1px; background: var(--accent); }
+    h1 { font-family: var(--font-serif); font-size: clamp(2.8rem, 1.8rem + 4vw, 5rem); font-weight: 600; line-height: 0.98; margin-block: 0 1.25rem; }
+    h1 em { font-style: italic; color: var(--accent); font-weight: 500; }
+    .hero-lead { font-size: clamp(1rem, 0.94rem + 0.35vw, 1.14rem); color: rgba(250,249,246,0.82); max-inline-size: 48ch; margin-block: 0 2rem; }
+    section { padding-block: clamp(4rem, 8vw, 6rem); }
+    h2 { font-family: var(--font-serif); font-size: clamp(2.1rem, 1.4rem + 2.2vw, 3.2rem); font-weight: 600; line-height: 1.08; margin-block: 0 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-block-start: 2.5rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+    .card h3 { font-family: var(--font-serif); font-size: 1.6rem; margin: 0 0 0.5rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .band { background: var(--surface); border-block: 1px solid var(--border); }
+    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 3rem; align-items: start; }
+    .form-box { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 22px; padding: clamp(1.75rem, 4vw, 2.4rem); }
+    .field { margin-block-end: 1.1rem; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-block-end: 0.4rem; }
+    .field select, .field input { inline-size: 100%; padding: 0.85rem 1rem; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; }
+    footer { padding-block: 2.5rem; color: var(--muted); font-size: 0.88rem; }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
-    .footer-inner a { color: var(--text); text-decoration: none; font-weight: 600; }
+    .footer-inner a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    @media (max-width: 680px) { nav li:not(:last-child) { display: none; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
   </style>
 </head>
 <body>
-  <div class="demo-banner">Interactive Website Preview created for Rich Gonzalez Photography · Pensacola, FL</div>
   <header>
     <div class="container nav-bar">
       <a class="brand" href="#top">Rich Gonzalez Studio</a>
       <nav aria-label="Primary">
         <ul>
           <li><a href="#sessions">Sessions</a></li>
-          <li><a href="#book">Book a Shoot</a></li>
-          <li><a class="btn btn-primary" href="#book">Inquire</a></li>
+          <li><a href="#book">Availability</a></li>
+          <li><a class="btn btn-primary" href="#book">Book Shoot</a></li>
         </ul>
       </nav>
     </div>
   </header>
   <main id="top">
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Photography Studio · Pensacola, FL</span>
-          <h1>Timeless portraits and visual storytelling along the Gulf Coast.</h1>
-          <p>Studio portraits, personal branding, couples, and event coverage in Pensacola. Crafted lighting, clean direction, and high-resolution galleries delivered fast.</p>
-          <a class="btn btn-primary" href="#book">Check Session Availability →</a>
+      <div class="hero-media">
+        <img src="./hero.jpg" alt="Sunlit editorial portrait studio in Pensacola with medium-format camera and softbox lighting" width="1600" height="900" fetchpriority="high">
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Pensacola, Florida · Editorial Portrait Studio</span>
+          <h1>Timeless portraits shaped by <em>light</em> and calm direction.</h1>
+          <p class="hero-lead">Studio portraits, personal branding, couples, and visual storytelling along the Gulf Coast. Intentional lighting and crisp, high-resolution galleries delivered fast.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.9rem;">
+            <a class="btn btn-primary" href="#book">Check Session Availability →</a>
+            <a class="btn btn-outline" href="#sessions">Explore Sessions</a>
+          </div>
         </div>
-        <aside class="card" id="book" aria-label="Photography booking inquiry">
-          <h2 style="font-family: var(--font-serif); margin-block: 0 0.35rem; font-size: 1.4rem;">Book Your Session</h2>
-          <p style="margin-block: 0 1.25rem; color: var(--muted); font-size: 0.92rem;">Share your shoot type and ideal date to receive package details directly.</p>
+      </div>
+    </section>
+    <section id="sessions" class="container">
+      <span class="eyebrow">Signature Work</span>
+      <h2>Crafted imagery for individuals, creatives &amp; brands.</h2>
+      <div class="grid">
+        <article class="card"><h3>Studio Portraits &amp; Editorial</h3><p>Controlled architectural lighting and calm posing guidance that looks effortless on camera.</p></article>
+        <article class="card"><h3>Brand &amp; Executive Headshots</h3><p>Elevated visual identity photography for founders, artists, and Northwest Florida professionals.</p></article>
+        <article class="card"><h3>Couples &amp; Coastal Milestones</h3><p>Relaxed sessions in-studio or on the Gulf Coast capturing authentic chemistry.</p></article>
+      </div>
+    </section>
+    <section id="book" class="band">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Reserve Your Shoot</span>
+          <h2>Let's plan your Pensacola session.</h2>
+          <p style="color: var(--muted); max-inline-size: 46ch;">Share your session type, target date, and creative vision—Rich will reply with studio availability and package details.</p>
+        </div>
+        <aside class="form-box" aria-label="Booking inquiry">
           <form id="rich-form">
             <div class="field">
               <label for="shoot-type">Session Type</label>
@@ -94,19 +121,11 @@
             </div>
             <div class="field">
               <label for="vision">Location or Vision</label>
-              <input id="vision" name="vision" type="text" placeholder="e.g. Studio or Pensacola Beach sunset">
+              <input id="vision" name="vision" type="text" placeholder="e.g. Studio editorial or Pensacola Beach sunset">
             </div>
             <button class="btn btn-primary" type="submit" style="inline-size: 100%;">Send Booking Inquiry →</button>
           </form>
         </aside>
-      </div>
-    </section>
-    <section id="sessions" class="container">
-      <h2 style="font-family: var(--font-serif); font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.3rem); margin-block: 0 1.5rem;">Signature Sessions</h2>
-      <div class="grid">
-        <article class="item"><h3>Portraits &amp; Editorial</h3><p>Controlled studio lighting or natural Pensacola locations tailored to your look.</p></article>
-        <article class="item"><h3>Brand &amp; Headshots</h3><p>Elevated imagery for entrepreneurs, creatives, and professionals across Northwest Florida.</p></article>
-        <article class="item"><h3>Couples &amp; Milestones</h3><p>Relaxed, guided sessions that capture authentic moments without stiff posing.</p></article>
       </div>
     </section>
   </main>
@@ -121,7 +140,7 @@
       event.preventDefault();
       const type = document.getElementById("shoot-type").value;
       const date = document.getElementById("shoot-date").value || "Flexible";
-      const vision = document.getElementById("vision").value.trim() || "Open to suggestions";
+      const vision = document.getElementById("vision").value.trim() || "Open to ideas";
       const subject = encodeURIComponent(`Photography Inquiry: ${type} (${date})`);
       const body = encodeURIComponent(`Hi Rich,\n\nI'd love to check availability for a shoot:\n- Session Type: ${type}\n- Preferred Date: ${date}\n- Vision/Location: ${vision}\n\nCould you share your session packages?`);
       window.location.href = `mailto:richgonzalezstudio@gmail.com?subject=${subject}&body=${body}`;
