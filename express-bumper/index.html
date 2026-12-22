@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Express Bumper Texas | Auto Body &amp; Bumper Repair in Austin, TX</title>
+  <meta name="description" content="Fast, high-quality bumper repair, paint matching, and auto detailing in Austin, TX. Request a quick estimate from Express Bumper Texas.">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #14171f;
+      --surface-2: #1c212d;
+      --border: #2a3142;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #ef4444;
+      --accent-bright: #f87171;
+      --radius: 16px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container { inline-size: min(1100px, 100% - 2rem); margin-inline: auto; }
+
+    .demo-banner {
+      background: linear-gradient(90deg, #b91c1c, #ef4444);
+      color: #fff;
+      text-align: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 20;
+      background: rgba(11, 12, 16, 0.9);
+      backdrop-filter: blur(10px);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1rem;
+    }
+
+    .brand { font-size: 1.2rem; font-weight: 800; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent-bright); }
+
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    nav a:hover, nav a:focus-visible { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn:hover, .btn:focus-visible { transform: translateY(-1px); opacity: 0.94; }
+
+    .hero {
+      padding-block: clamp(3rem, 7vw, 5.25rem);
+      background: radial-gradient(circle at 80% 20%, rgba(239, 68, 68, 0.18), transparent 46%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: var(--accent-bright);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-block-end: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-block: 0 1rem;
+    }
+
+    .hero p { color: var(--muted); font-size: clamp(1rem, 0.92rem + 0.4vw, 1.15rem); margin-block: 0 1.75rem; max-inline-size: 52ch; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+
+    .field { margin-block-end: 1rem; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-block-end: 0.35rem; color: #cbd5e1; }
+    .field select, .field input, .field textarea {
+      inline-size: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+    }
+
+    section { padding-block: clamp(2.75rem, 6vw, 4.25rem); }
+    .section-head { margin-block-end: 2rem; }
+    .section-head h2 { font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.3rem); margin: 0 0 0.4rem; }
+    .section-head p { margin: 0; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .service {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+    }
+
+    .service h3 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+    .service p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    footer {
+      border-block-start: 1px solid var(--border);
+      padding-block: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .footer-inner a { color: var(--accent-bright); text-decoration: none; font-weight: 600; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    Interactive Website Preview created for Express Bumper Texas · Austin, TX
+  </div>
+
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#top">Express <span>Bumper</span> Texas</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#estimate">Free Estimate</a></li>
+          <li><a class="btn btn-primary" href="#estimate">Get Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Auto Body &amp; Detailing · Austin, TX</span>
+          <h1>Fast bumper &amp; body repair without the body-shop wait.</h1>
+          <p>
+            Scuffs, dents, cracked bumpers, or faded paint—Express Bumper Texas gets your vehicle looking factory-fresh in Austin at a fraction of dealership costs.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+            <a class="btn btn-primary" href="#estimate">Request a Photo Estimate →</a>
+            <a class="btn btn-secondary" href="#services">View Services</a>
+          </div>
+        </div>
+
+        <aside class="card" id="estimate" aria-label="Quick estimate request">
+          <h2 style="margin-block: 0 0.35rem; font-size: 1.35rem;">Request a Free Estimate</h2>
+          <p style="margin-block: 0 1.25rem; color: var(--muted); font-size: 0.92rem;">
+            Tell us about your vehicle and damage—your email opens pre-filled so you can attach a photo right away.
+          </p>
+          <form id="bumper-form">
+            <div class="field">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service">
+                <option value="Bumper Scratch / Scuff Repair">Bumper Scratch / Scuff Repair</option>
+                <option value="Dent & Fender Repair">Dent &amp; Fender Repair</option>
+                <option value="Color-Matched Paint Refinish">Color-Matched Paint Refinish</option>
+                <option value="Auto Detailing & Paint Restoration">Auto Detailing &amp; Paint Restoration</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="car">Vehicle Year / Make / Model</label>
+              <input id="car" name="car" type="text" placeholder="e.g. 2021 Toyota Camry">
+            </div>
+            <div class="field">
+              <label for="notes">Brief Description</label>
+              <input id="notes" name="notes" type="text" placeholder="e.g. Rear bumper scrape on driver side">
+            </div>
+            <button class="btn btn-primary" type="submit" style="inline-size: 100%;">
+              Send Estimate Request →
+            </button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" class="container">
+      <div class="section-head">
+        <h2>Core Services</h2>
+        <p>Focused repairs designed to save you time and keep your deductible untouched.</p>
+      </div>
+      <div class="grid">
+        <article class="service">
+          <h3>Bumper Repair &amp; Refinish</h3>
+          <p>Scratches, scuffs, and minor cracks repaired and blended seamlessly without replacing the entire bumper.</p>
+        </article>
+        <article class="service">
+          <h3>Precision Paint Matching</h3>
+          <p>Factory color-code matching and clear coat finish that holds up to the Texas sun.</p>
+        </article>
+        <article class="service">
+          <h3>Minor Body &amp; Fender Work</h3>
+          <p>Quick turnaround on parking-lot dings, scrapes, and lease-return cosmetic fixes.</p>
+        </article>
+        <article class="service">
+          <h3>Detailing &amp; Gloss Restoration</h3>
+          <p>Headlight restoration, buffing, and exterior detailing to bring back a clean showroom finish.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© Express Bumper Texas · Austin, TX</div>
+      <div><a href="mailto:expressbumper71@gmail.com">expressbumper71@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("bumper-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const service = document.getElementById("service").value;
+      const car = document.getElementById("car").value.trim() || "My vehicle";
+      const notes = document.getElementById("notes").value.trim() || "Attaching photos";
+      const subject = encodeURIComponent(`Estimate Request: ${service} (${car})`);
+      const body = encodeURIComponent(
+        `Hi Express Bumper Texas,\n\nI'd like a quote for:\n- Service: ${service}\n- Vehicle: ${car}\n- Details: ${notes}\n\n(I'll attach photos of the area below.)`
+      );
+      window.location.href = `mailto:expressbumper71@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>

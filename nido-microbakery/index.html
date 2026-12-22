@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nido Microbakery | Small-Batch Cookie Bakery in Houston, TX</title>
+  <meta name="description" content="Small-batch, artisanal cookies baked fresh in Houston, TX by Nido Microbakery. Pre-order cookie boxes and custom event orders.">
+  <style>
+    :root {
+      --bg: #17120e;
+      --surface: #221a14;
+      --surface-2: #2d231b;
+      --border: #403227;
+      --text: #fbf7f2;
+      --muted: #cabba8;
+      --accent: #d97706;
+      --accent-bright: #f59e0b;
+      --radius: 16px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { inline-size: min(1080px, 100% - 2rem); margin-inline: auto; }
+
+    .demo-banner { background: var(--accent); color: #1c1208; text-align: center; padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 700; }
+
+    header { position: sticky; inset-block-start: 0; z-index: 20; background: rgba(23, 18, 14, 0.92); backdrop-filter: blur(10px); border-block-end: 1px solid var(--border); }
+    .nav-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+    .brand { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent-bright); }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    nav a:hover, nav a:focus-visible { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 0.85rem 1.4rem;
+      border-radius: 12px; font-weight: 700; font-size: 0.95rem; text-decoration: none;
+      border: 1px solid transparent; cursor: pointer; transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .btn-primary { background: var(--accent-bright); color: #1c1208; }
+    .btn-primary:hover, .btn-primary:focus-visible { transform: translateY(-1px); opacity: 0.94; }
+
+    .hero {
+      padding-block: clamp(3rem, 7vw, 5.25rem);
+      background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.14), transparent 46%);
+    }
+    .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 2.25rem; align-items: center; }
+    .eyebrow { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: var(--accent-bright); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-block-end: 1rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.5rem); line-height: 1.08; margin-block: 0 1rem; }
+    .hero p { color: var(--muted); font-size: clamp(1rem, 0.92rem + 0.4vw, 1.15rem); margin-block: 0 1.75rem; max-inline-size: 50ch; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
+    .field { margin-block-end: 1rem; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 700; margin-block-end: 0.35rem; color: #f3e8d8; }
+    .field select, .field input { inline-size: 100%; padding: 0.75rem 0.9rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; }
+
+    section { padding-block: clamp(2.75rem, 6vw, 4.25rem); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+    .item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.45rem; }
+    .item h3 { font-family: var(--font-serif); margin: 0 0 0.45rem; font-size: 1.2rem; }
+    .item p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    footer { border-block-start: 1px solid var(--border); padding-block: 2rem; color: var(--muted); font-size: 0.9rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .footer-inner a { color: var(--accent-bright); text-decoration: none; font-weight: 700; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    Interactive Website Preview created for Nido Microbakery · Houston, TX
+  </div>
+
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#top">Nido <span>Microbakery</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#boxes">Cookie Boxes</a></li>
+          <li><a href="#order">Pre-Order</a></li>
+          <li><a class="btn btn-primary" href="#order">Order Box</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Small-Batch Cookie Bakery · Houston, TX</span>
+          <h1>Warm, small-batch cookies baked fresh in Houston.</h1>
+          <p>
+            Crisp edges, gooey centers, and rotating seasonal drops—crafted in small batches for weekend cravings, gifting, and Houston events.
+          </p>
+          <a class="btn btn-primary" href="#order">Reserve Your Cookie Box →</a>
+        </div>
+
+        <aside class="card" id="order" aria-label="Cookie box pre-order form">
+          <h2 style="font-family: var(--font-serif); margin-block: 0 0.35rem; font-size: 1.4rem;">Request a Cookie Box</h2>
+          <p style="margin-block: 0 1.25rem; color: var(--muted); font-size: 0.92rem;">
+            Pick your box size and preferred pickup or event date to send your order request.
+          </p>
+          <form id="nido-form">
+            <div class="field">
+              <label for="box-size">Box Size</label>
+              <select id="box-size" name="box-size">
+                <option value="Half-Dozen Cookie Box (6)">Half-Dozen Cookie Box (6)</option>
+                <option value="Dozen Cookie Box (12)">Dozen Cookie Box (12)</option>
+                <option value="Custom Event / Gifting Order (24+)">Custom Event / Gifting Order (24+)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pickup-date">Target Date</label>
+              <input id="pickup-date" name="pickup-date" type="date">
+            </div>
+            <div class="field">
+              <label for="flavors">Flavor Notes / Questions</label>
+              <input id="flavors" name="flavors" type="text" placeholder="e.g. Mix of this week's flavors">
+            </div>
+            <button class="btn btn-primary" type="submit" style="inline-size: 100%;">
+              Send Cookie Order Inquiry →
+            </button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="boxes" class="container">
+      <h2 style="font-family: var(--font-serif); font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.3rem); margin-block: 0 1.5rem;">Crafted in Small Batches</h2>
+      <div class="grid">
+        <article class="item">
+          <h3>Weekly Rotating Drops</h3>
+          <p>Limited-run flavors alongside beloved classics, baked fresh for peak texture and flavor.</p>
+        </article>
+        <article class="item">
+          <h3>Gift-Ready Boxes</h3>
+          <p>Thoughtfully packaged boxes for birthdays, client thank-yous, and weekend host gifts.</p>
+        </article>
+        <article class="item">
+          <h3>Houston Event Orders</h3>
+          <p>Custom cookie assortments for pop-ups, showers, and office celebrations across Houston.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© Nido Microbakery · Houston, TX</div>
+      <div><a href="mailto:Nido.microbakery@gmail.com">Nido.microbakery@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("nido-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const box = document.getElementById("box-size").value;
+      const date = document.getElementById("pickup-date").value || "Next drop";
+      const flavors = document.getElementById("flavors").value.trim() || "Assorted";
+      const subject = encodeURIComponent(`Cookie Box Inquiry: ${box}`);
+      const body = encodeURIComponent(
+        `Hi Nido Microbakery,\n\nI'd love to inquire about an order:\n- Box Size: ${box}\n- Target Date: ${date}\n- Flavor Notes: ${flavors}\n\nWhat flavors are available for the next bake?`
+      );
+      window.location.href = `mailto:Nido.microbakery@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
