@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lydia Bailey Photography | Sulphur Springs, TX Photographer</title>
+  <meta name="description" content="Warm, natural-light family, senior, couples, and milestone photography in Sulphur Springs, TX by Lydia Bailey Photography.">
+  <style>
+    :root {
+      --bg: #f9f6f1;
+      --surface: #ffffff;
+      --surface-2: #f0e9de;
+      --border: #e2d7c7;
+      --text: #27221d;
+      --muted: #6c6054;
+      --accent: #7c5c43;
+      --accent-dark: #5f4531;
+      --radius: 16px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { inline-size: min(1080px, 100% - 2rem); margin-inline: auto; }
+    .demo-banner { background: var(--accent); color: #fff; text-align: center; padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 600; }
+    header { position: sticky; inset-block-start: 0; z-index: 20; background: rgba(249, 246, 241, 0.92); backdrop-filter: blur(10px); border-block-end: 1px solid var(--border); }
+    .nav-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+    .brand { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; color: var(--text); text-decoration: none; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    nav a:hover, nav a:focus-visible { color: var(--accent); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.85rem 1.4rem; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform 0.15s ease, background 0.2s ease; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover, .btn-primary:focus-visible { background: var(--accent-dark); transform: translateY(-1px); }
+    .hero { padding-block: clamp(3rem, 7vw, 5.25rem); }
+    .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 2.25rem; align-items: center; }
+    .eyebrow { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; background: var(--surface-2); color: var(--accent-dark); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-block-end: 1rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.45rem); line-height: 1.1; margin-block: 0 1rem; }
+    .hero p { color: var(--muted); font-size: clamp(1rem, 0.92rem + 0.4vw, 1.15rem); margin-block: 0 1.75rem; max-inline-size: 50ch; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; box-shadow: 0 18px 40px rgba(39, 34, 29, 0.06); }
+    .field { margin-block-end: 1rem; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 700; margin-block-end: 0.35rem; }
+    .field select, .field input { inline-size: 100%; padding: 0.75rem 0.9rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }
+    section { padding-block: clamp(2.75rem, 6vw, 4.25rem); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+    .item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.45rem; }
+    .item h3 { font-family: var(--font-serif); margin: 0 0 0.45rem; font-size: 1.2rem; }
+    .item p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    footer { border-block-start: 1px solid var(--border); padding-block: 2rem; color: var(--muted); font-size: 0.9rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .footer-inner a { color: var(--accent-dark); text-decoration: none; font-weight: 700; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">Interactive Website Preview created for Lydia Bailey Photography · Sulphur Springs, TX</div>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#top">Lydia Bailey Photography</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#sessions">Sessions</a></li>
+          <li><a href="#inquire">Book</a></li>
+          <li><a class="btn btn-primary" href="#inquire">Inquire Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Natural-Light Photography · Sulphur Springs, TX</span>
+          <h1>Warm, timeless photographs you'll treasure for years.</h1>
+          <p>Capturing genuine moments for families, seniors, couples, and milestones across Sulphur Springs and East Texas with relaxed, guided golden-hour sessions.</p>
+          <a class="btn btn-primary" href="#inquire">Reserve Your Session Date →</a>
+        </div>
+        <aside class="card" id="inquire" aria-label="Session booking inquiry">
+          <h2 style="font-family: var(--font-serif); margin-block: 0 0.35rem; font-size: 1.4rem;">Check Availability</h2>
+          <p style="margin-block: 0 1.25rem; color: var(--muted); font-size: 0.92rem;">Pick your session type and target month to send a quick booking email.</p>
+          <form id="lydia-form">
+            <div class="field">
+              <label for="session">Session Type</label>
+              <select id="session" name="session">
+                <option value="Family Session">Family Session</option>
+                <option value="Senior Portraits">Senior Portraits</option>
+                <option value="Couples / Engagement">Couples / Engagement</option>
+                <option value="Mini Session / Milestone">Mini Session / Milestone</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="month">Preferred Date or Month</label>
+              <input id="month" name="month" type="text" placeholder="e.g. Late January or Spring weekend">
+            </div>
+            <button class="btn btn-primary" type="submit" style="inline-size: 100%;">Send Session Inquiry →</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+    <section id="sessions" class="container">
+      <h2 style="font-family: var(--font-serif); font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.3rem); margin-block: 0 1.5rem;">Sessions Offered</h2>
+      <div class="grid">
+        <article class="item"><h3>Families &amp; Little Ones</h3><p>Stress-free outdoor sessions focused on real laughter and natural connection.</p></article>
+        <article class="item"><h3>Senior Portraits</h3><p>Editorial, confident senior galleries tailored to your style and favorite East Texas spots.</p></article>
+        <article class="item"><h3>Couples &amp; Engagements</h3><p>Golden-hour storytelling with gentle posing guidance so you feel completely at ease.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>© Lydia Bailey Photography · Sulphur Springs, TX</div>
+      <div><a href="mailto:387.photography@gmail.com">387.photography@gmail.com</a></div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("lydia-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const session = document.getElementById("session").value;
+      const month = document.getElementById("month").value.trim() || "Upcoming availability";
+      const subject = encodeURIComponent(`Session Inquiry: ${session}`);
+      const body = encodeURIComponent(`Hi Lydia,\n\nI'd love to inquire about a ${session} around ${month}.\n\nCould you share your session availability and pricing?`);
+      window.location.href = `mailto:387.photography@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
