@@ -3,89 +3,463 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nido Microbakery | Small-Batch Cookie Bakery in Houston, TX</title>
-  <meta name="description" content="Small-batch, artisanal cookies baked fresh in Houston, TX by Nido Microbakery. Pre-order cookie boxes and custom event orders.">
+  <title>Nido Microbakery — Small-Batch Cookies in Houston, TX</title>
+  <meta name="description" content="Small-batch gourmet cookies baked fresh in Houston, TX. Crisp golden edges, molten centers, weekly drops, gift boxes, and event catering.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #17120e;
-      --surface: #221a14;
-      --surface-2: #2d231b;
-      --border: #403227;
-      --text: #fbf7f2;
-      --muted: #cabba8;
-      --accent: #d97706;
-      --accent-bright: #f59e0b;
-      --radius: 16px;
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --font-serif: Georgia, "Times New Roman", serif;
+      --bg: #120e0b;
+      --surface: #1b1511;
+      --surface-elevated: #241c16;
+      --border: rgba(244, 232, 216, 0.12);
+      --border-strong: rgba(244, 232, 216, 0.24);
+      --text: #f9f3eb;
+      --muted: #bfb1a0;
+      --accent: #e09f3e;
+      --accent-hover: #ebb45b;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --radius: 20px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.6; }
-    .container { inline-size: min(1080px, 100% - 2rem); margin-inline: auto; }
 
-    .demo-banner { background: var(--accent); color: #1c1208; text-align: center; padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 700; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-    header { position: sticky; inset-block-start: 0; z-index: 20; background: rgba(23, 18, 14, 0.92); backdrop-filter: blur(10px); border-block-end: 1px solid var(--border); }
-    .nav-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
-    .brand { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; color: var(--text); text-decoration: none; }
-    .brand span { color: var(--accent-bright); }
-    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
-    nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    img { display: block; max-inline-size: 100%; block-size: auto; }
+
+    .container {
+      inline-size: min(1180px, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, rgba(18, 14, 11, 0.88) 0%, rgba(18, 14, 11, 0.45) 70%, transparent 100%);
+      backdrop-filter: blur(8px);
+      border-block-end: 1px solid rgba(249, 243, 235, 0.06);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-block: 1.15rem;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: rgba(249, 243, 235, 0.82);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease;
+    }
+
     nav a:hover, nav a:focus-visible { color: var(--text); }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; padding: 0.85rem 1.4rem;
-      border-radius: 12px; font-weight: 700; font-size: 0.95rem; text-decoration: none;
-      border: 1px solid transparent; cursor: pointer; transition: transform 0.15s ease, opacity 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .btn-primary { background: var(--accent-bright); color: #1c1208; }
-    .btn-primary:hover, .btn-primary:focus-visible { transform: translateY(-1px); opacity: 0.94; }
 
+    .btn-primary {
+      background: var(--accent);
+      color: #1a1209;
+    }
+
+    .btn-primary:hover, .btn-primary:focus-visible {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(18, 14, 11, 0.45);
+      color: var(--text);
+      border-color: var(--border-strong);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover, .btn-outline:focus-visible {
+      border-color: var(--accent);
+      background: rgba(224, 159, 62, 0.12);
+    }
+
+    /* Full-bleed Editorial Hero */
     .hero {
-      padding-block: clamp(3rem, 7vw, 5.25rem);
-      background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.14), transparent 46%);
+      position: relative;
+      min-block-size: min(92dvh, 860px);
+      display: grid;
+      align-items: end;
+      padding-block: 7rem clamp(3.5rem, 8vw, 6rem);
+      overflow: clip;
     }
-    .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 2.25rem; align-items: center; }
-    .eyebrow { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: var(--accent-bright); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-block-end: 1rem; }
-    h1 { font-family: var(--font-serif); font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.5rem); line-height: 1.08; margin-block: 0 1rem; }
-    .hero p { color: var(--muted); font-size: clamp(1rem, 0.92rem + 0.4vw, 1.15rem); margin-block: 0 1.75rem; max-inline-size: 50ch; }
 
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
-    .field { margin-block-end: 1rem; }
-    .field label { display: block; font-size: 0.85rem; font-weight: 700; margin-block-end: 0.35rem; color: #f3e8d8; }
-    .field select, .field input { inline-size: 100%; padding: 0.75rem 0.9rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
 
-    section { padding-block: clamp(2.75rem, 6vw, 4.25rem); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
-    .item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.45rem; }
-    .item h3 { font-family: var(--font-serif); margin: 0 0 0.45rem; font-size: 1.2rem; }
-    .item p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    .hero-media img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      filter: brightness(0.68) contrast(1.06);
+      transform: scale(1.02);
+    }
 
-    footer { border-block-start: 1px solid var(--border); padding-block: 2rem; color: var(--muted); font-size: 0.9rem; }
-    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
-    .footer-inner a { color: var(--accent-bright); text-decoration: none; font-weight: 700; }
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(18, 14, 11, 0.55) 0%, rgba(18, 14, 11, 0.2) 40%, rgba(18, 14, 11, 0.94) 98%),
+        linear-gradient(90deg, rgba(18, 14, 11, 0.85) 0%, rgba(18, 14, 11, 0.35) 55%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-inline-size: 680px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-block-end: 1.15rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      inline-size: 28px;
+      block-size: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.85rem, 1.8rem + 4.2vw, 5.1rem);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      margin-block: 0 1.25rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.02rem, 0.95rem + 0.35vw, 1.18rem);
+      color: rgba(249, 243, 235, 0.86);
+      max-inline-size: 50ch;
+      margin-block: 0 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .hero-stats {
+      margin-block-start: 3rem;
+      padding-block-start: 1.5rem;
+      border-block-start: 1px solid rgba(249, 243, 235, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.25rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .stat span {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Sections */
+    section {
+      padding-block: clamp(4rem, 8vw, 6.5rem);
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-block: 0 0.75rem;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 1.5rem + 2.2vw, 3.3rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      margin-block: 0 1rem;
+    }
+
+    /* Editorial Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-block-start: 2.75rem;
+    }
+
+    .flavor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .flavor-card:hover {
+      border-color: rgba(224, 159, 62, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .flavor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .flavor-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .flavor-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .flavor-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+      flex: 1;
+    }
+
+    /* Process */
+    .process-band {
+      background: var(--surface);
+      border-block: 1px solid var(--border);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-block-start: 2.5rem;
+    }
+
+    .step-num {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-style: italic;
+      color: var(--accent);
+      line-height: 1;
+      margin-block-end: 0.75rem;
+    }
+
+    .step h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Order Section */
+    .order-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .order-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: clamp(1.75rem, 4vw, 2.5rem);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    .field { margin-block-end: 1.15rem; }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-block-end: 0.45rem;
+    }
+
+    .field select,
+    .field input {
+      inline-size: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.95rem;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
+    .quote-note {
+      margin-block: 1.5rem 0;
+      padding: 1.25rem 1.4rem;
+      border-inline-start: 2px solid var(--accent);
+      background: rgba(224, 159, 62, 0.06);
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      color: #e6dacb;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-block-start: 1px solid var(--border);
+      padding-block: 2.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-inner a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 680px) {
+      nav ul { gap: 1rem; }
+      nav li:not(:last-child) { display: none; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn { transition: none; }
+      .btn, .flavor-card { transition: none; }
+      .flavor-card:hover { transform: none; }
     }
   </style>
 </head>
 <body>
-  <div class="demo-banner">
-    Interactive Website Preview created for Nido Microbakery · Houston, TX
-  </div>
-
   <header>
     <div class="container nav-bar">
       <a class="brand" href="#top">Nido <span>Microbakery</span></a>
       <nav aria-label="Primary">
         <ul>
-          <li><a href="#boxes">Cookie Boxes</a></li>
-          <li><a href="#order">Pre-Order</a></li>
-          <li><a class="btn btn-primary" href="#order">Order Box</a></li>
+          <li><a href="#menu">Small-Batch Menu</a></li>
+          <li><a href="#how">How Drops Work</a></li>
+          <li><a href="#order">Events &amp; Boxes</a></li>
+          <li><a class="btn btn-primary" href="#order">Reserve a Box</a></li>
         </ul>
       </nav>
     </div>
@@ -93,27 +467,104 @@
 
   <main id="top">
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Small-Batch Cookie Bakery · Houston, TX</span>
-          <h1>Warm, small-batch cookies baked fresh in Houston.</h1>
-          <p>
-            Crisp edges, gooey centers, and rotating seasonal drops—crafted in small batches for weekend cravings, gifting, and Houston events.
+      <div class="hero-media">
+        <img src="./hero.jpg" alt="Stack of warm small-batch chocolate chunk cookies with flaky sea salt" width="1600" height="900" fetchpriority="high">
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Houston, Texas · Small-Batch Bakery</span>
+          <h1>Warm cookies baked in <em>tiny batches</em>, never rushed.</h1>
+          <p class="hero-lead">
+            Crisp golden edges, molten dark chocolate centers, and rotating seasonal drops handcrafted right here in Houston for weekend cravings, gifting, and unforgettable events.
           </p>
-          <a class="btn btn-primary" href="#order">Reserve Your Cookie Box →</a>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#order">Reserve Next Bake Box →</a>
+            <a class="btn btn-outline" href="#menu">Explore Signature Flavors</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>100%</strong>
+              <span>Small-Batch Scratch</span>
+            </div>
+            <div class="stat">
+              <strong>Weekly</strong>
+              <span>Fresh Houston Drops</span>
+            </div>
+            <div class="stat">
+              <strong>Custom</strong>
+              <span>Gift &amp; Event Boxes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="container">
+      <p class="section-eyebrow">The Cookie Lineup</p>
+      <h2>Crafted with browned butter, real couverture chocolate &amp; flaky sea salt.</h2>
+      <div class="menu-grid">
+        <article class="flavor-card">
+          <div class="flavor-top"><span class="flavor-tag">House Classic</span></div>
+          <h3>Brown Butter Sea Salt Chunk</h3>
+          <p>Toasted milk solids, puddles of 70% dark chocolate, and Maldon sea salt on a thick, chewy center.</p>
+        </article>
+        <article class="flavor-card">
+          <div class="flavor-top"><span class="flavor-tag">Seasonal Drop</span></div>
+          <h3>Rotating Weekly Specials</h3>
+          <p>Limited-run flavor pairings inspired by Texas seasons, espresso, toasted nuts, and spiced caramel.</p>
+        </article>
+        <article class="flavor-card">
+          <div class="flavor-top"><span class="flavor-tag">Gifting</span></div>
+          <h3>Curated Box of 6 or 12</h3>
+          <p>Packaged ready to gift for birthdays, client appreciation, dinner hosts, and Houston weekend gatherings.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="process-band">
+      <div class="container">
+        <p class="section-eyebrow">Simple Ordering</p>
+        <h2>From our oven to your table in three steps.</h2>
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h3>Pick your box size</h3>
+            <p>Choose a half-dozen, full dozen, or custom event assortment for showers, offices, and pop-ups.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h3>Confirm your bake date</h3>
+            <p>Every order is baked fresh to schedule—we reply promptly with available pickup windows and flavors.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h3>Enjoy warm in Houston</h3>
+            <p>Pick up fresh or coordinate local event drop-off with reheating notes included in every box.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="container">
+      <div class="order-grid">
+        <div>
+          <p class="section-eyebrow">Pre-Orders &amp; Custom Events</p>
+          <h2>Reserve your box before the next drop sells out.</h2>
+          <p style="color: var(--muted); max-inline-size: 48ch;">
+            Planning a birthday, bridal shower, or corporate treat drop in Houston? Tell us your target date and box size and we'll follow up with this week's flavor menu.
+          </p>
+          <blockquote class="quote-note">
+            "The best cookies in Houston—crisp edges, gooey chocolate pools, and packaged like a boutique gift."
+          </blockquote>
         </div>
 
-        <aside class="card" id="order" aria-label="Cookie box pre-order form">
-          <h2 style="font-family: var(--font-serif); margin-block: 0 0.35rem; font-size: 1.4rem;">Request a Cookie Box</h2>
-          <p style="margin-block: 0 1.25rem; color: var(--muted); font-size: 0.92rem;">
-            Pick your box size and preferred pickup or event date to send your order request.
-          </p>
+        <aside class="order-panel" aria-label="Cookie box inquiry form">
           <form id="nido-form">
             <div class="field">
               <label for="box-size">Box Size</label>
               <select id="box-size" name="box-size">
                 <option value="Half-Dozen Cookie Box (6)">Half-Dozen Cookie Box (6)</option>
-                <option value="Dozen Cookie Box (12)">Dozen Cookie Box (12)</option>
+                <option value="Dozen Cookie Box (12)" selected>Dozen Cookie Box (12)</option>
                 <option value="Custom Event / Gifting Order (24+)">Custom Event / Gifting Order (24+)</option>
               </select>
             </div>
@@ -122,39 +573,21 @@
               <input id="pickup-date" name="pickup-date" type="date">
             </div>
             <div class="field">
-              <label for="flavors">Flavor Notes / Questions</label>
-              <input id="flavors" name="flavors" type="text" placeholder="e.g. Mix of this week's flavors">
+              <label for="flavors">Flavor Preferences or Event Notes</label>
+              <input id="flavors" name="flavors" type="text" placeholder="e.g. Assorted weekly drop for Friday">
             </div>
             <button class="btn btn-primary" type="submit" style="inline-size: 100%;">
-              Send Cookie Order Inquiry →
+              Send Order Inquiry →
             </button>
           </form>
         </aside>
-      </div>
-    </section>
-
-    <section id="boxes" class="container">
-      <h2 style="font-family: var(--font-serif); font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.3rem); margin-block: 0 1.5rem;">Crafted in Small Batches</h2>
-      <div class="grid">
-        <article class="item">
-          <h3>Weekly Rotating Drops</h3>
-          <p>Limited-run flavors alongside beloved classics, baked fresh for peak texture and flavor.</p>
-        </article>
-        <article class="item">
-          <h3>Gift-Ready Boxes</h3>
-          <p>Thoughtfully packaged boxes for birthdays, client thank-yous, and weekend host gifts.</p>
-        </article>
-        <article class="item">
-          <h3>Houston Event Orders</h3>
-          <p>Custom cookie assortments for pop-ups, showers, and office celebrations across Houston.</p>
-        </article>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <div>© Nido Microbakery · Houston, TX</div>
+      <div>© Nido Microbakery · Houston, Texas</div>
       <div><a href="mailto:Nido.microbakery@gmail.com">Nido.microbakery@gmail.com</a></div>
     </div>
   </footer>
@@ -163,11 +596,11 @@
     document.getElementById("nido-form").addEventListener("submit", (event) => {
       event.preventDefault();
       const box = document.getElementById("box-size").value;
-      const date = document.getElementById("pickup-date").value || "Next drop";
-      const flavors = document.getElementById("flavors").value.trim() || "Assorted";
+      const date = document.getElementById("pickup-date").value || "Next weekly drop";
+      const flavors = document.getElementById("flavors").value.trim() || "Assorted flavors";
       const subject = encodeURIComponent(`Cookie Box Inquiry: ${box}`);
       const body = encodeURIComponent(
-        `Hi Nido Microbakery,\n\nI'd love to inquire about an order:\n- Box Size: ${box}\n- Target Date: ${date}\n- Flavor Notes: ${flavors}\n\nWhat flavors are available for the next bake?`
+        `Hi Nido Microbakery,\n\nI'd love to reserve an order:\n- Box Size: ${box}\n- Target Date: ${date}\n- Notes: ${flavors}\n\nWhat flavors are on the menu for the next bake?`
       );
       window.location.href = `mailto:Nido.microbakery@gmail.com?subject=${subject}&body=${body}`;
     });

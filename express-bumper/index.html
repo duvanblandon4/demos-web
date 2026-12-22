@@ -3,20 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Express Bumper Texas | Auto Body &amp; Bumper Repair in Austin, TX</title>
-  <meta name="description" content="Fast, high-quality bumper repair, paint matching, and auto detailing in Austin, TX. Request a quick estimate from Express Bumper Texas.">
+  <title>Express Bumper Texas — Precision Bumper &amp; Paint Repair in Austin, TX</title>
+  <meta name="description" content="Factory-matched bumper repair, dent removal, and automotive paint refinishing in Austin, TX. Fast turnaround without the body-shop wait.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0c10;
-      --surface: #14171f;
-      --surface-2: #1c212d;
-      --border: #2a3142;
+      --bg: #08090c;
+      --surface: #111319;
+      --surface-2: #181c26;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.2);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #ef4444;
-      --accent-bright: #f87171;
-      --radius: 16px;
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --accent: #e11d48;
+      --accent-hover: #f43f5e;
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-sans: "Inter", system-ui, sans-serif;
+      --radius: 18px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -27,166 +32,200 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-
-    .container { inline-size: min(1100px, 100% - 2rem); margin-inline: auto; }
-
-    .demo-banner {
-      background: linear-gradient(90deg, #b91c1c, #ef4444);
-      color: #fff;
-      text-align: center;
-      padding: 0.55rem 1rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
+    img { display: block; max-inline-size: 100%; block-size: auto; }
+    .container { inline-size: min(1180px, 100% - 2.5rem); margin-inline: auto; }
 
     header {
-      position: sticky;
+      position: fixed;
       inset-block-start: 0;
-      z-index: 20;
-      background: rgba(11, 12, 16, 0.9);
+      inset-inline: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, rgba(8, 9, 12, 0.9) 0%, rgba(8, 9, 12, 0.5) 75%, transparent 100%);
       backdrop-filter: blur(10px);
-      border-block-end: 1px solid var(--border);
+      border-block-end: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .nav-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-block: 1rem;
-    }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.1rem; }
+    .brand { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); text-decoration: none; text-transform: uppercase; }
+    .brand span { color: var(--accent-hover); }
 
-    .brand { font-size: 1.2rem; font-weight: 800; color: var(--text); text-decoration: none; }
-    .brand span { color: var(--accent-bright); }
-
-    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
-    nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 2rem; }
+    nav a { color: rgba(248, 250, 252, 0.8); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
     nav a:hover, nav a:focus-visible { color: var(--text); }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.85rem 1.35rem;
+      gap: 0.5rem;
+      padding: 0.9rem 1.55rem;
       border-radius: 10px;
+      font-family: var(--font-display);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      letter-spacing: 0.01em;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-primary { background: var(--accent); color: #fff; }
-    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
-    .btn:hover, .btn:focus-visible { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary:hover, .btn-primary:focus-visible { background: var(--accent-hover); transform: translateY(-2px); }
+    .btn-outline { background: rgba(8, 9, 12, 0.5); color: var(--text); border-color: var(--border-strong); backdrop-filter: blur(8px); }
+    .btn-outline:hover, .btn-outline:focus-visible { border-color: var(--text); }
 
     .hero {
-      padding-block: clamp(3rem, 7vw, 5.25rem);
-      background: radial-gradient(circle at 80% 20%, rgba(239, 68, 68, 0.18), transparent 46%);
+      position: relative;
+      min-block-size: min(92dvh, 860px);
+      display: grid;
+      align-items: end;
+      padding-block: 7rem clamp(3.5rem, 8vw, 5.5rem);
+      overflow: clip;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
-      gap: 2.25rem;
-      align-items: center;
+    .hero-media { position: absolute; inset: 0; z-index: 0; }
+    .hero-media img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center; filter: brightness(0.66) contrast(1.08); }
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(8, 9, 12, 0.55) 0%, rgba(8, 9, 12, 0.15) 38%, rgba(8, 9, 12, 0.96) 98%),
+        linear-gradient(90deg, rgba(8, 9, 12, 0.88) 0%, rgba(8, 9, 12, 0.35) 55%, transparent 100%);
     }
+
+    .hero-content { position: relative; z-index: 1; max-inline-size: 680px; }
 
     .eyebrow {
-      display: inline-block;
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      color: var(--accent-bright);
-      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
       font-weight: 700;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-block-end: 1rem;
+      color: var(--accent-hover);
+      margin-block-end: 1.1rem;
     }
 
     h1 {
-      font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.5rem);
-      line-height: 1.08;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.6rem);
+      font-weight: 700;
+      line-height: 1.01;
       letter-spacing: -0.03em;
+      margin-block: 0 1.2rem;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 0.94rem + 0.35vw, 1.15rem);
+      color: rgba(248, 250, 252, 0.82);
+      max-inline-size: 52ch;
+      margin-block: 0 2rem;
+    }
+
+    .metrics {
+      margin-block-start: 2.75rem;
+      padding-block-start: 1.5rem;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.25rem;
+    }
+
+    .metric strong { display: block; font-family: var(--font-display); font-size: 1.6rem; line-height: 1.1; }
+    .metric span { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    section { padding-block: clamp(4rem, 8vw, 6rem); }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
       margin-block: 0 1rem;
     }
 
-    .hero p { color: var(--muted); font-size: clamp(1rem, 0.92rem + 0.4vw, 1.15rem); margin-block: 0 1.75rem; max-inline-size: 52ch; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-block-start: 2.5rem;
+    }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.75rem;
+      padding: 1.85rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .field { margin-block-end: 1rem; }
-    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-block-end: 0.35rem; color: #cbd5e1; }
-    .field select, .field input, .field textarea {
+    .card:hover { border-color: rgba(244, 63, 94, 0.45); transform: translateY(-3px); }
+    .card-num { font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: var(--accent-hover); letter-spacing: 0.12em; margin-block-end: 0.75rem; }
+    .card h3 { font-family: var(--font-display); font-size: 1.28rem; margin: 0 0 0.55rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    .estimate-band {
+      background: var(--surface);
+      border-block: 1px solid var(--border);
+    }
+
+    .estimate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .form-panel {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: clamp(1.75rem, 4vw, 2.4rem);
+    }
+
+    .field { margin-block-end: 1.1rem; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-block-end: 0.4rem; }
+    .field select, .field input {
       inline-size: 100%;
-      padding: 0.75rem 0.9rem;
+      padding: 0.85rem 1rem;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
       color: var(--text);
       font: inherit;
     }
+    .field select:focus, .field input:focus { outline: 2px solid var(--accent-hover); outline-offset: 1px; border-color: var(--accent-hover); }
 
-    section { padding-block: clamp(2.75rem, 6vw, 4.25rem); }
-    .section-head { margin-block-end: 2rem; }
-    .section-head h2 { font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.3rem); margin: 0 0 0.4rem; }
-    .section-head p { margin: 0; color: var(--muted); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .service {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.45rem;
-    }
-
-    .service h3 { margin: 0 0 0.5rem; font-size: 1.15rem; }
-    .service p { margin: 0; color: var(--muted); font-size: 0.93rem; }
-
-    footer {
-      border-block-start: 1px solid var(--border);
-      padding-block: 2rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
+    footer { padding-block: 2.5rem; color: var(--muted); font-size: 0.88rem; }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
-    .footer-inner a { color: var(--accent-bright); text-decoration: none; font-weight: 600; }
+    .footer-inner a { color: var(--accent-hover); text-decoration: none; font-weight: 600; }
+
+    @media (max-width: 680px) {
+      nav li:not(:last-child) { display: none; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn { transition: none; }
+      .btn, .card { transition: none; }
+      .card:hover { transform: none; }
     }
   </style>
 </head>
 <body>
-  <div class="demo-banner">
-    Interactive Website Preview created for Express Bumper Texas · Austin, TX
-  </div>
-
   <header>
     <div class="container nav-bar">
       <a class="brand" href="#top">Express <span>Bumper</span> Texas</a>
       <nav aria-label="Primary">
         <ul>
           <li><a href="#services">Services</a></li>
-          <li><a href="#estimate">Free Estimate</a></li>
-          <li><a class="btn btn-primary" href="#estimate">Get Quote</a></li>
+          <li><a href="#estimate">Photo Estimate</a></li>
+          <li><a class="btn btn-primary" href="#estimate">Free Quote</a></li>
         </ul>
       </nav>
     </div>
@@ -194,24 +233,67 @@
 
   <main id="top">
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Auto Body &amp; Detailing · Austin, TX</span>
-          <h1>Fast bumper &amp; body repair without the body-shop wait.</h1>
-          <p>
-            Scuffs, dents, cracked bumpers, or faded paint—Express Bumper Texas gets your vehicle looking factory-fresh in Austin at a fraction of dealership costs.
+      <div class="hero-media">
+        <img src="./hero.jpg" alt="Spotless mirror-gloss repaired car bumper in a modern Austin automotive studio" width="1600" height="900" fetchpriority="high">
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Austin, Texas · Auto Body &amp; Bumper Specialists</span>
+          <h1>Factory-grade bumper repair without the body-shop wait.</h1>
+          <p class="hero-lead">
+            Scuffs, dents, cracked bumpers, and color-matched paint refinishing across Austin—done cleanly, fast, and often for less than your insurance deductible.
           </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
-            <a class="btn btn-primary" href="#estimate">Request a Photo Estimate →</a>
-            <a class="btn btn-secondary" href="#services">View Services</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.9rem;">
+            <a class="btn btn-primary" href="#estimate">Get a Fast Photo Estimate →</a>
+            <a class="btn btn-outline" href="#services">View Capabilities</a>
+          </div>
+          <div class="metrics">
+            <div class="metric"><strong>OEM Match</strong><span>Factory Paint Codes</span></div>
+            <div class="metric"><strong>Fast Turnaround</strong><span>No Multi-Week Wait</span></div>
+            <div class="metric"><strong>Austin Local</strong><span>Direct Honest Quotes</span></div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <aside class="card" id="estimate" aria-label="Quick estimate request">
-          <h2 style="margin-block: 0 0.35rem; font-size: 1.35rem;">Request a Free Estimate</h2>
-          <p style="margin-block: 0 1.25rem; color: var(--muted); font-size: 0.92rem;">
-            Tell us about your vehicle and damage—your email opens pre-filled so you can attach a photo right away.
+    <section id="services" class="container">
+      <span class="eyebrow">Precision Services</span>
+      <h2>Cosmetic repairs that disappear completely.</h2>
+      <div class="services-grid">
+        <article class="card">
+          <div class="card-num">01 / BUMPER</div>
+          <h3>Bumper Scuff &amp; Crack Repair</h3>
+          <p>Targeted repair and seamless blending so you keep your original OEM bumper instead of paying for a full replacement.</p>
+        </article>
+        <article class="card">
+          <div class="card-num">02 / PAINT</div>
+          <h3>Color-Matched Refinishing</h3>
+          <p>Computerized OEM paint code matching and durable clear-coat protection engineered for the Texas sun.</p>
+        </article>
+        <article class="card">
+          <div class="card-num">03 / BODY</div>
+          <h3>Fender, Dent &amp; Lease-Return</h3>
+          <p>Fast cosmetic restoration for parking-lot scrapes, door dings, and pre-sale or lease-return inspections.</p>
+        </article>
+        <article class="card">
+          <div class="card-num">04 / GLOSS</div>
+          <h3>Detailing &amp; Paint Correction</h3>
+          <p>Swirl removal, headlight restoration, and deep gloss polishing to bring back a sharp showroom finish.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="estimate" class="estimate-band">
+      <div class="container estimate-grid">
+        <div>
+          <span class="eyebrow">Fast Photo Quote</span>
+          <h2>Send a quick photo, get an honest Austin quote.</h2>
+          <p style="color: var(--muted); max-inline-size: 46ch;">
+            No need to drive across town just for an estimate. Fill out your vehicle details below—your email opens ready for you to attach 2–3 clear photos of the damage.
           </p>
+        </div>
+
+        <aside class="form-panel" aria-label="Estimate request form">
           <form id="bumper-form">
             <div class="field">
               <label for="service">Service Needed</label>
@@ -224,42 +306,17 @@
             </div>
             <div class="field">
               <label for="car">Vehicle Year / Make / Model</label>
-              <input id="car" name="car" type="text" placeholder="e.g. 2021 Toyota Camry">
+              <input id="car" name="car" type="text" placeholder="e.g. 2022 BMW 330i or Toyota Camry">
             </div>
             <div class="field">
-              <label for="notes">Brief Description</label>
-              <input id="notes" name="notes" type="text" placeholder="e.g. Rear bumper scrape on driver side">
+              <label for="notes">Damage Location / Notes</label>
+              <input id="notes" name="notes" type="text" placeholder="e.g. Rear bumper corner scrape">
             </div>
             <button class="btn btn-primary" type="submit" style="inline-size: 100%;">
-              Send Estimate Request →
+              Send Photo Estimate Request →
             </button>
           </form>
         </aside>
-      </div>
-    </section>
-
-    <section id="services" class="container">
-      <div class="section-head">
-        <h2>Core Services</h2>
-        <p>Focused repairs designed to save you time and keep your deductible untouched.</p>
-      </div>
-      <div class="grid">
-        <article class="service">
-          <h3>Bumper Repair &amp; Refinish</h3>
-          <p>Scratches, scuffs, and minor cracks repaired and blended seamlessly without replacing the entire bumper.</p>
-        </article>
-        <article class="service">
-          <h3>Precision Paint Matching</h3>
-          <p>Factory color-code matching and clear coat finish that holds up to the Texas sun.</p>
-        </article>
-        <article class="service">
-          <h3>Minor Body &amp; Fender Work</h3>
-          <p>Quick turnaround on parking-lot dings, scrapes, and lease-return cosmetic fixes.</p>
-        </article>
-        <article class="service">
-          <h3>Detailing &amp; Gloss Restoration</h3>
-          <p>Headlight restoration, buffing, and exterior detailing to bring back a clean showroom finish.</p>
-        </article>
       </div>
     </section>
   </main>
@@ -279,7 +336,7 @@
       const notes = document.getElementById("notes").value.trim() || "Attaching photos";
       const subject = encodeURIComponent(`Estimate Request: ${service} (${car})`);
       const body = encodeURIComponent(
-        `Hi Express Bumper Texas,\n\nI'd like a quote for:\n- Service: ${service}\n- Vehicle: ${car}\n- Details: ${notes}\n\n(I'll attach photos of the area below.)`
+        `Hi Express Bumper Texas,\n\nI'd like a quote for:\n- Service: ${service}\n- Vehicle: ${car}\n- Details: ${notes}\n\n(Attaching 2–3 photos below.)`
       );
       window.location.href = `mailto:expressbumper71@gmail.com?subject=${subject}&body=${body}`;
     });

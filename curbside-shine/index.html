@@ -3,467 +3,217 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Curbside Shine Detail | Mobile Car Detailing in Miami, FL</title>
-  <meta name="description" content="Professional mobile car detailing in Miami and surrounding areas. We come to your home or office with premium interior and exterior packages.">
+  <title>Curbside Shine Detail — Luxury Mobile Auto Detailing in Miami, FL</title>
+  <meta name="description" content="Concierge mobile car detailing in Miami, Brickell, Coral Gables, and Doral. Showroom-grade interior and exterior detailing delivered straight to your driveway.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #080a0f;
-      --surface: #111520;
-      --surface-2: #171d2c;
-      --border: #252e44;
+      --bg: #07090d;
+      --surface: #0f131b;
+      --surface-2: #161c28;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #0ea5e9;
-      --accent-bright: #38bdf8;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
       --gold: #f59e0b;
-      --radius: 16px;
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-sans: "Inter", system-ui, sans-serif;
+      --radius: 18px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
       font-family: var(--font-sans);
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-
-    .container {
-      inline-size: min(1120px, 100% - 2rem);
-      margin-inline: auto;
-    }
-
-    .demo-banner {
-      background: linear-gradient(90deg, #0369a1, #0ea5e9);
-      color: #f8fafc;
-      text-align: center;
-      padding-block: 0.55rem;
-      padding-inline: 1rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
+    img { display: block; max-inline-size: 100%; block-size: auto; }
+    .container { inline-size: min(1180px, 100% - 2.5rem); margin-inline: auto; }
 
     header {
-      position: sticky;
+      position: fixed;
       inset-block-start: 0;
-      z-index: 20;
-      background: rgba(8, 10, 15, 0.88);
-      backdrop-filter: blur(12px);
-      border-block-end: 1px solid var(--border);
+      inset-inline: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, rgba(7, 9, 13, 0.9) 0%, rgba(7, 9, 13, 0.45) 75%, transparent 100%);
+      backdrop-filter: blur(10px);
+      border-block-end: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .nav-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-block: 1rem;
-    }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.1rem; }
+    .brand { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 0.55rem; }
+    .brand-mark { inline-size: 9px; block-size: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
 
-    .logo {
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .logo-dot {
-      inline-size: 10px;
-      block-size: 10px;
-      border-radius: 50%;
-      background: var(--accent-bright);
-      box-shadow: 0 0 14px var(--accent-bright);
-    }
-
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      align-items: center;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    nav a:hover, nav a:focus-visible {
-      color: var(--text);
-    }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 2rem; }
+    nav a { color: rgba(248, 250, 252, 0.8); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    nav a:hover, nav a:focus-visible { color: var(--text); }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.85rem 1.35rem;
+      padding: 0.9rem 1.55rem;
       border-radius: 10px;
+      font-family: var(--font-display);
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #03131f;
-    }
-
-    .btn-primary:hover, .btn-primary:focus-visible {
-      background: var(--accent-bright);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover, .btn-secondary:focus-visible {
-      border-color: var(--accent-bright);
-    }
+    .btn-primary { background: var(--accent); color: #04131f; }
+    .btn-primary:hover, .btn-primary:focus-visible { background: var(--accent-hover); transform: translateY(-2px); }
+    .btn-outline { background: rgba(7, 9, 13, 0.5); color: var(--text); border-color: var(--border-strong); backdrop-filter: blur(8px); }
+    .btn-outline:hover, .btn-outline:focus-visible { border-color: var(--accent); }
 
     .hero {
-      padding-block: clamp(3rem, 8vw, 5.5rem);
-      background:
-        radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.18), transparent 45%),
-        radial-gradient(circle at 15% 80%, rgba(245, 158, 11, 0.08), transparent 45%);
-    }
-
-    .hero-grid {
+      position: relative;
+      min-block-size: min(94dvh, 880px);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-      gap: 2.5rem;
-      align-items: center;
+      align-items: end;
+      padding-block: 7rem clamp(3.5rem, 8vw, 5.5rem);
+      overflow: clip;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--accent-bright);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-block-end: 1rem;
+    .hero-media { position: absolute; inset: 0; z-index: 0; }
+    .hero-media img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center 55%; filter: brightness(0.74) contrast(1.06); }
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7, 9, 13, 0.52) 0%, rgba(7, 9, 13, 0.14) 38%, rgba(7, 9, 13, 0.96) 98%),
+        linear-gradient(90deg, rgba(7, 9, 13, 0.86) 0%, rgba(7, 9, 13, 0.34) 55%, transparent 100%);
     }
+
+    .hero-content { position: relative; z-index: 1; max-inline-size: 680px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-block-end: 1.1rem; }
 
     h1 {
-      font-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.6rem);
-      line-height: 1.08;
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 1.7rem + 3.6vw, 4.7rem);
+      font-weight: 700;
+      line-height: 1.01;
       letter-spacing: -0.03em;
-      margin-block: 0 1.1rem;
+      margin-block: 0 1.2rem;
     }
 
-    .hero p {
-      color: var(--muted);
-      font-size: clamp(1rem, 0.92rem + 0.4vw, 1.15rem);
-      max-inline-size: 54ch;
-      margin-block: 0 1.75rem;
-    }
+    .hero-lead { font-size: clamp(1rem, 0.94rem + 0.35vw, 1.15rem); color: rgba(248, 250, 252, 0.84); max-inline-size: 52ch; margin-block: 0 2rem; }
 
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    .trust-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      margin-block-start: 2rem;
+    .metrics {
+      margin-block-start: 2.75rem;
       padding-block-start: 1.5rem;
-      border-block-start: 1px solid var(--border);
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
-
-    .quote-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    .quote-card h2 {
-      margin-block: 0 0.35rem;
-      font-size: 1.35rem;
-    }
-
-    .quote-card .sub {
-      margin-block: 0 1.25rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .field {
-      margin-block-end: 1rem;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-block-end: 0.4rem;
-      color: #cbd5e1;
-    }
-
-    .field select,
-    .field input {
-      inline-size: 100%;
-      padding: 0.75rem 0.9rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font: inherit;
-      font-size: 0.95rem;
-    }
-
-    .field select:focus,
-    .field input:focus {
-      outline: 2px solid var(--accent-bright);
-      outline-offset: 1px;
-      border-color: var(--accent-bright);
-    }
-
-    .estimate-box {
+      border-block-start: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.9rem 1rem;
-      border-radius: 12px;
-      background: rgba(14, 165, 233, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      margin-block: 1.1rem;
+      flex-wrap: wrap;
+      gap: 2.25rem;
     }
 
-    .estimate-label {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-    }
+    .metric strong { display: block; font-family: var(--font-display); font-size: 1.6rem; line-height: 1.1; }
+    .metric span { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
 
-    .estimate-price {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--accent-bright);
-    }
-
-    section {
-      padding-block: clamp(3rem, 6vw, 4.5rem);
-    }
-
-    .section-head {
-      margin-block-end: 2.25rem;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.35rem);
-      margin-block: 0 0.5rem;
-      letter-spacing: -0.02em;
-    }
-
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
-      max-inline-size: 58ch;
-    }
+    section { padding-block: clamp(4rem, 8vw, 6rem); }
+    h2 { font-family: var(--font-display); font-size: clamp(1.95rem, 1.4rem + 2vw, 3rem); line-height: 1.08; letter-spacing: -0.025em; margin-block: 0 0.9rem; }
 
     .packages {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1.5rem;
+      margin-block-start: 2.5rem;
     }
 
     .pkg {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.6rem;
+      padding: 2rem;
       display: flex;
       flex-direction: column;
       gap: 1rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .pkg.featured {
-      border-color: var(--accent);
-      background: linear-gradient(180deg, rgba(14, 165, 233, 0.1), var(--surface) 45%);
+    .pkg:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.45); }
+    .pkg.featured { border-color: var(--accent); background: linear-gradient(180deg, rgba(56, 189, 248, 0.1), var(--surface) 45%); }
+    .pkg-badge { align-self: flex-start; font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.28rem 0.7rem; border-radius: 999px; background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .pkg h3 { font-family: var(--font-display); font-size: 1.35rem; margin: 0; }
+    .price { font-family: var(--font-display); font-size: 2.1rem; font-weight: 700; letter-spacing: -0.03em; }
+    .price span { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .pkg ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; color: #cbd5e1; font-size: 0.93rem; flex: 1; }
+    .pkg li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    .book-band { background: var(--surface); border-block: 1px solid var(--border); }
+    .book-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 3rem; align-items: start; }
+
+    .quote-card {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: clamp(1.75rem, 4vw, 2.4rem);
     }
 
-    .pkg-badge {
-      align-self: flex-start;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
+    .field { margin-block-end: 1.1rem; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-block-end: 0.4rem; }
+    .field select, .field input {
+      inline-size: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
     }
 
-    .pkg h3 {
-      margin: 0;
-      font-size: 1.3rem;
-    }
-
-    .price {
-      font-size: 1.9rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-
-    .price span {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .pkg ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.55rem;
-      color: #cbd5e1;
-      font-size: 0.93rem;
-      flex: 1;
-    }
-
-    .pkg li::before {
-      content: "✓ ";
-      color: var(--accent-bright);
-      font-weight: 800;
-    }
-
-    .areas-grid {
+    .estimate-box {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
-
-    .area-pill {
-      padding: 0.5rem 0.95rem;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-      color: #e2e8f0;
-    }
-
-    .faq-list {
-      display: grid;
-      gap: 0.85rem;
-      max-inline-size: 760px;
-    }
-
-    details {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.15rem;
       border-radius: 12px;
-      padding: 1rem 1.25rem;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-block: 1.25rem;
     }
 
-    summary {
-      font-weight: 700;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
+    .estimate-price { font-family: var(--font-display); font-size: 1.65rem; font-weight: 700; color: var(--accent); }
 
-    summary::after {
-      content: "+";
-      font-size: 1.25rem;
-      color: var(--accent-bright);
-    }
+    .areas-grid { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block-start: 1.5rem; }
+    .area-pill { padding: 0.5rem 0.95rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); font-size: 0.88rem; color: #e2e8f0; }
 
-    details[open] summary::after {
-      content: "−";
-    }
+    footer { padding-block: 2.5rem; color: var(--muted); font-size: 0.88rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .footer-inner a { color: var(--accent); text-decoration: none; font-weight: 600; }
 
-    details p {
-      margin-block: 0.85rem 0;
-      color: var(--muted);
-      font-size: 0.95rem;
+    @media (max-width: 680px) {
+      nav li:not(:last-child) { display: none; }
     }
-
-    footer {
-      border-block-start: 1px solid var(--border);
-      padding-block: 2rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1rem;
-      align-items: center;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-    }
-
-    .footer-links a {
-      color: var(--accent-bright);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn { transition: none; }
+      .btn, .pkg { transition: none; }
+      .pkg:hover { transform: none; }
     }
   </style>
 </head>
 <body>
-  <div class="demo-banner">
-    Interactive Website Preview created for Curbside Shine Detail · Miami, FL
-  </div>
-
   <header>
     <div class="container nav-bar">
-      <a class="logo" href="#top">
-        <span class="logo-dot" aria-hidden="true"></span>
-        Curbside Shine Detail
-      </a>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Curbside Shine Detail</a>
       <nav aria-label="Primary">
         <ul>
           <li><a href="#packages">Packages</a></li>
-          <li><a href="#areas">Service Areas</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a class="btn btn-primary" href="#book">Book Now</a></li>
+          <li><a href="#book">Instant Estimate</a></li>
+          <li><a class="btn btn-primary" href="#book">Book Detail</a></li>
         </ul>
       </nav>
     </div>
@@ -471,28 +221,92 @@
 
   <main id="top">
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Mobile Car Detailing · Miami &amp; Surrounding Areas</span>
-          <h1>Showroom shine, delivered right to your driveway.</h1>
-          <p>
-            Skip the car wash lines. Curbside Shine Detail brings professional interior &amp; exterior detailing straight to your home, condo, or office across Miami.
+      <div class="hero-media">
+        <img src="./hero.jpg" alt="Freshly detailed black metallic Porsche gleaming in a palm-lined Miami driveway at sunset" width="1600" height="900" fetchpriority="high">
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Miami &amp; Surrounding Areas · Concierge Mobile Detailing</span>
+          <h1>Showroom gloss, delivered right to your Miami driveway.</h1>
+          <p class="hero-lead">
+            Skip the car wash swirls and waiting rooms. Curbside Shine Detail brings precision interior and exterior detailing straight to your home, condo, or office across Miami.
           </p>
-          <div class="cta-group">
-            <a class="btn btn-primary" href="#book">Get an Instant Estimate</a>
-            <a class="btn btn-secondary" href="https://www.instagram.com/curbsideshinedetail" target="_blank" rel="noopener">View Work on Instagram</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.9rem;">
+            <a class="btn btn-primary" href="#book">Calculate Your Detail →</a>
+            <a class="btn btn-outline" href="https://www.instagram.com/curbsideshinedetail" target="_blank" rel="noopener">View Work on Instagram</a>
           </div>
-          <div class="trust-strip">
-            <span>★ We Come To You</span>
-            <span>★ Interior &amp; Exterior Packages</span>
-            <span>★ Affordable, Transparent Pricing</span>
+          <div class="metrics">
+            <div class="metric"><strong>100% Mobile</strong><span>Home, Condo or Office</span></div>
+            <div class="metric"><strong>Scratch-Free</strong><span>Hand Wash &amp; Steam</span></div>
+            <div class="metric"><strong>Miami Local</strong><span>Transparent Flat Rates</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages" class="container">
+      <span class="eyebrow">Detailing Menu</span>
+      <h2>Packages tailored for daily drivers, SUVs &amp; weekend exotics.</h2>
+      <div class="packages">
+        <article class="pkg">
+          <h3>Express Refresh</h3>
+          <div class="price">$85 <span>starting</span></div>
+          <ul>
+            <li>pH-neutral foam bath &amp; scratch-free hand wash</li>
+            <li>Wheel faces, barrels &amp; satin tire dressing</li>
+            <li>Full interior vacuum &amp; console wipe-down</li>
+            <li>Crystal-clear interior &amp; exterior glass</li>
+          </ul>
+          <button class="btn btn-outline select-pkg" type="button" data-pkg="Express Refresh">Select Express</button>
+        </article>
+
+        <article class="pkg featured">
+          <span class="pkg-badge">Most Popular</span>
+          <h3>Full Interior &amp; Exterior</h3>
+          <div class="price">$155 <span>starting</span></div>
+          <ul>
+            <li>Everything in Express Refresh</li>
+            <li>Deep interior steam sanitization &amp; UV protectant</li>
+            <li>Door jambs, vents, cupholders &amp; leather care</li>
+            <li>Hydrophobic SiO2 spray sealant for deep gloss</li>
+          </ul>
+          <button class="btn btn-primary select-pkg" type="button" data-pkg="Full Interior & Exterior">Select Full Detail</button>
+        </article>
+
+        <article class="pkg">
+          <h3>Showroom Deep Detail</h3>
+          <div class="price">$230 <span>starting</span></div>
+          <ul>
+            <li>Hot-water carpet &amp; upholstery extraction</li>
+            <li>Premium leather deep clean &amp; conditioning</li>
+            <li>Clay bar decontamination &amp; ceramic sealant</li>
+            <li>Pet hair &amp; stubborn stain restoration</li>
+          </ul>
+          <button class="btn btn-outline select-pkg" type="button" data-pkg="Showroom Deep Detail">Select Showroom</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="book" class="book-band">
+      <div class="container book-grid">
+        <div>
+          <span class="eyebrow">Instant Booking Request</span>
+          <h2>Lock in your spot across Miami.</h2>
+          <p style="color: var(--muted); max-inline-size: 46ch;">
+            Select your vehicle size and package to get an instant starting estimate and send your booking request directly to our Miami team.
+          </p>
+          <div class="areas-grid">
+            <span class="area-pill">Brickell</span>
+            <span class="area-pill">Coral Gables</span>
+            <span class="area-pill">Doral</span>
+            <span class="area-pill">Coconut Grove</span>
+            <span class="area-pill">Miami Beach</span>
+            <span class="area-pill">Kendall</span>
+            <span class="area-pill">Wynwood</span>
           </div>
         </div>
 
-        <aside class="quote-card" id="book" aria-label="Quick booking estimator">
-          <h2>Request Your Mobile Detail</h2>
-          <p class="sub">Pick your vehicle size &amp; package to send a pre-filled booking request directly.</p>
-
+        <aside class="quote-card" aria-label="Quick booking estimator">
           <form id="quote-form">
             <div class="field">
               <label for="vehicle">Vehicle Type</label>
@@ -502,7 +316,6 @@
                 <option value="Truck / 3-Row SUV" data-extra="45">Truck / 3-Row SUV (+$45)</option>
               </select>
             </div>
-
             <div class="field">
               <label for="package">Detail Package</label>
               <select id="package" name="package">
@@ -511,113 +324,27 @@
                 <option value="Showroom Deep Detail" data-base="230">Showroom Deep Detail — $230+</option>
               </select>
             </div>
-
             <div class="field">
               <label for="area">Miami Neighborhood / ZIP</label>
-              <input id="area" name="area" type="text" placeholder="e.g. Brickell, Doral, Coral Gables, 33131" autocomplete="postal-code">
+              <input id="area" name="area" type="text" placeholder="e.g. Brickell, Doral, Coral Gables" autocomplete="postal-code">
             </div>
-
             <div class="estimate-box" aria-live="polite">
-              <span class="estimate-label">Estimated Starting Price</span>
+              <span style="font-size: 0.85rem; color: #cbd5e1;">Estimated Starting Price</span>
               <strong class="estimate-price" id="estimate-output">$155</strong>
             </div>
-
             <button class="btn btn-primary" type="submit" style="inline-size: 100%;">
-              Send Booking Request via Email →
+              Request Appointment via Email →
             </button>
           </form>
         </aside>
-      </div>
-    </section>
-
-    <section id="packages" class="container">
-      <div class="section-head">
-        <h2>Detailing Packages</h2>
-        <p>Simple, honest packages designed for daily drivers, family SUVs, and weekend cars. Pricing can be tailored to your exact menu.</p>
-      </div>
-
-      <div class="packages">
-        <article class="pkg">
-          <h3>Express Refresh</h3>
-          <div class="price">$85 <span>starting</span></div>
-          <ul>
-            <li>Foam bath &amp; scratch-free hand wash</li>
-            <li>Wheel faces, tires &amp; fender wells cleaned</li>
-            <li>Full interior vacuum &amp; wipe-down</li>
-            <li>Streak-free glass &amp; tire dressing</li>
-          </ul>
-          <button class="btn btn-secondary select-pkg" type="button" data-pkg="Express Refresh">Select Express</button>
-        </article>
-
-        <article class="pkg featured">
-          <span class="pkg-badge">Most Popular</span>
-          <h3>Full Interior &amp; Exterior</h3>
-          <div class="price">$155 <span>starting</span></div>
-          <ul>
-            <li>Everything in Express Refresh</li>
-            <li>Deep interior steam clean &amp; UV protection</li>
-            <li>Door jambs, cupholders &amp; console detailing</li>
-            <li>Spray sealant for glossy hydrophobic shine</li>
-          </ul>
-          <button class="btn btn-primary select-pkg" type="button" data-pkg="Full Interior & Exterior">Select Full Detail</button>
-        </article>
-
-        <article class="pkg">
-          <h3>Showroom Deep Detail</h3>
-          <div class="price">$230 <span>starting</span></div>
-          <ul>
-            <li>Carpet &amp; seat shampoo extraction</li>
-            <li>Leather deep clean &amp; conditioning</li>
-            <li>Clay bar decontamination &amp; ceramic sealant</li>
-            <li>Pet hair &amp; tough stain treatment</li>
-          </ul>
-          <button class="btn btn-secondary select-pkg" type="button" data-pkg="Showroom Deep Detail">Select Showroom</button>
-        </article>
-      </div>
-    </section>
-
-    <section id="areas" class="container">
-      <div class="section-head">
-        <h2>Serving Miami &amp; Surrounding Areas</h2>
-        <p>Mobile service at your home, apartment, or workplace.</p>
-      </div>
-      <div class="areas-grid">
-        <span class="area-pill">Brickell</span>
-        <span class="area-pill">Downtown Miami</span>
-        <span class="area-pill">Coral Gables</span>
-        <span class="area-pill">Doral</span>
-        <span class="area-pill">Coconut Grove</span>
-        <span class="area-pill">Kendall</span>
-        <span class="area-pill">Miami Beach</span>
-        <span class="area-pill">Wynwood &amp; Midtown</span>
-      </div>
-    </section>
-
-    <section id="faq" class="container">
-      <div class="section-head">
-        <h2>Frequently Asked Questions</h2>
-      </div>
-      <div class="faq-list">
-        <details name="faq" open>
-          <summary>How does mobile detailing work?</summary>
-          <p>You pick your package and location in Miami, and we come straight to your driveway or office parking spot—no waiting rooms or drop-offs required.</p>
-        </details>
-        <details name="faq">
-          <summary>How long does a full detail take?</summary>
-          <p>Most Express Refresh appointments take 60–90 minutes, while Full and Showroom details take 2 to 3.5 hours depending on vehicle size and condition.</p>
-        </details>
-        <details name="faq">
-          <summary>How do I confirm my exact quote?</summary>
-          <p>Use the quick estimator above or DM @curbsideshinedetail on Instagram with your vehicle model and preferred day.</p>
-        </details>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <div>© Curbside Shine Detail · Miami, FL</div>
-      <div class="footer-links">
+      <div>© Curbside Shine Detail · Miami, Florida</div>
+      <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
         <a href="mailto:curbsideshinedetail@gmail.com">curbsideshinedetail@gmail.com</a>
         <a href="https://www.instagram.com/curbsideshinedetail" target="_blank" rel="noopener">@curbsideshinedetail</a>
       </div>
@@ -629,7 +356,6 @@
     const packageEl = document.getElementById("package");
     const areaEl = document.getElementById("area");
     const outputEl = document.getElementById("estimate-output");
-    const formEl = document.getElementById("quote-form");
 
     function updateEstimate() {
       const base = Number(packageEl.selectedOptions[0].dataset.base || 0);
@@ -649,7 +375,7 @@
       });
     });
 
-    formEl.addEventListener("submit", (event) => {
+    document.getElementById("quote-form").addEventListener("submit", (event) => {
       event.preventDefault();
       const vehicle = vehicleEl.value;
       const pkg = packageEl.value;
