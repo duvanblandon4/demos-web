@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mila Bee Salon — Luxury Hair Color, Styling &amp; Extensions in Houston, TX</title>
+  <meta name="description" content="10+ years of lived-in color, precision cuts, and luxury hairstyling in Houston, TX by salon owner Mila Bee.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#faf7f4; --surface:#ffffff; --surface-warm:#f3ece4; --border:rgba(46,34,29,0.12); --border-strong:rgba(46,34,29,0.24); --text:#281e1a; --muted:#6e5b52; --accent:#8c5843; --accent-dark:#6d4231; --font-serif:"Cormorant Garamond",Georgia,serif; --font-sans:"Plus Jakarta Sans",system-ui,sans-serif; --radius:20px; }
+    *, *::before, *::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased; }
+    img { display:block; max-inline-size:100%; block-size:auto; }
+    .container { inline-size:min(1160px, 100% - 2.5rem); margin-inline:auto; }
+    header { position:sticky; inset-block-start:0; z-index:40; background:rgba(250,247,244,0.92); backdrop-filter:blur(12px); border-block-end:1px solid var(--border); }
+    .nav-bar { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding-block:1.1rem; }
+    .brand { font-family:var(--font-serif); font-size:1.7rem; font-weight:600; color:var(--text); text-decoration:none; }
+    .brand span { font-style:italic; color:var(--accent); font-weight:500; }
+    nav ul { list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:2rem; }
+    nav a { color:var(--muted); text-decoration:none; font-size:0.9rem; font-weight:600; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:0.9rem 1.65rem; border-radius:999px; font-weight:600; font-size:0.92rem; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform 0.2s ease, background 0.2s ease; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { background:var(--accent-dark); transform:translateY(-2px); }
+    .btn-outline { background:transparent; color:var(--text); border-color:var(--border-strong); }
+    .hero { padding-block:clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 7vw, 5.5rem); }
+    .hero-split { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:clamp(2rem, 5vw, 4rem); align-items:center; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.6rem; font-size:0.76rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin-block-end:1.1rem; }
+    .eyebrow::before { content:""; inline-size:24px; block-size:1px; background:var(--accent); }
+    h1 { font-family:var(--font-serif); font-size:clamp(2.75rem, 1.7rem + 3.6vw, 4.7rem); font-weight:600; line-height:1.0; margin-block:0 1.25rem; }
+    h1 em { font-style:italic; color:var(--accent); font-weight:500; }
+    .hero-lead { font-size:clamp(1.02rem, 0.95rem + 0.3vw, 1.14rem); color:var(--muted); max-inline-size:46ch; margin-block:0 2rem; }
+    .hero-photo { border-radius:26px; overflow:clip; box-shadow:0 28px 65px rgba(40,30,26,0.12); aspect-ratio:4 / 3; }
+    .hero-photo img { inline-size:100%; block-size:100%; object-fit:cover; }
+    section { padding-block:clamp(3.5rem, 7vw, 5.5rem); }
+    h2 { font-family:var(--font-serif); font-size:clamp(2.1rem, 1.4rem + 2.2vw, 3.2rem); font-weight:600; line-height:1.08; margin-block:0 1rem; }
+    .warm-band { background:var(--surface-warm); border-block:1px solid var(--border); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; margin-block-start:2.5rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; }
+    .card h3 { font-family:var(--font-serif); font-size:1.6rem; margin:0 0 0.5rem; }
+    .card p { margin:0; color:var(--muted); font-size:0.94rem; }
+    .split { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:3rem; align-items:start; }
+    .form-box { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:clamp(1.75rem, 4vw, 2.5rem); box-shadow:0 24px 60px rgba(40,30,26,0.08); }
+    .field { margin-block-end:1.15rem; }
+    .field label { display:block; font-size:0.8rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); margin-block-end:0.45rem; }
+    .field select, .field input { inline-size:100%; padding:0.85rem 1rem; border-radius:12px; border:1px solid var(--border-strong); background:var(--bg); color:var(--text); font:inherit; }
+    footer { border-block-start:1px solid var(--border); padding-block:2.5rem; color:var(--muted); font-size:0.9rem; }
+    .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; }
+    .footer-inner a { color:var(--accent); text-decoration:none; font-weight:700; }
+    @media (max-width:680px) { nav li:not(:last-child) { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#top">Mila Bee <span>Salon</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#book">Book Chair</a></li>
+          <li><a class="btn btn-primary" href="#book">Reserve</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-split">
+        <div>
+          <span class="eyebrow">Houston, Texas · 10+ Years Salon Expertise</span>
+          <h1>Effortless lived-in color &amp; healthy, luminous <em>hair</em>.</h1>
+          <p class="hero-lead">Personalized dimensional color, signature cuts, and luxury styling in Houston by salon owner Mila Bee—designed to grow out softly and feel amazing every day.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.9rem;">
+            <a class="btn btn-primary" href="#book">Request Salon Appointment →</a>
+            <a class="btn btn-outline" href="#services">Explore Menu</a>
+          </div>
+        </div>
+        <div class="hero-photo"><img src="./hero.jpg" alt="Luxury hair color and styling studio in Houston" width="1600" height="900" fetchpriority="high"></div>
+      </div>
+    </section>
+    <section id="services" class="warm-band">
+      <div class="container">
+        <span class="eyebrow">Salon Specialties</span>
+        <h2>Tailored color, cuts &amp; restorative care.</h2>
+        <div class="grid">
+          <article class="card"><h3>Lived-In Color &amp; Balayage</h3><p>Soft, seamless dimension customized to your undertone and maintenance preference.</p></article>
+          <article class="card"><h3>Signature Cuts &amp; Blowouts</h3><p>Precision shaping, movement, and polished salon finishes built for Houston humidity.</p></article>
+          <article class="card"><h3>New Client Consultations</h3><p>One-on-one hair health assessments and transparent service plans before you sit in the chair.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="book" class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Book Your Visit</span>
+          <h2>Reserve your appointment with Mila Bee.</h2>
+          <p style="color:var(--muted); max-inline-size:46ch;">Share your desired service and ideal timeframe below to send an inquiry straight to Mila.</p>
+        </div>
+        <aside class="form-box">
+          <form id="mila-form">
+            <div class="field"><label for="svc">Service</label><select id="svc"><option>Lived-In Color / Balayage</option><option>Cut &amp; Signature Blowout</option><option>Gloss &amp; Treatment</option><option>New Client Consultation</option></select></div>
+            <div class="field"><label for="when">Preferred Day / Week</label><input id="when" type="text" placeholder="e.g. Next Thursday or Saturday"></div>
+            <button class="btn btn-primary" type="submit" style="inline-size:100%;">Request Appointment →</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><div>© Mila Bee Salon · Houston, TX</div><div><a href="mailto:milabee815@gmail.com">milabee815@gmail.com</a></div></div></footer>
+  <script>
+    document.getElementById("mila-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const s = document.getElementById("svc").value, w = document.getElementById("when").value.trim() || "Upcoming openings";
+      window.location.href = `mailto:milabee815@gmail.com?subject=${encodeURIComponent(`Salon Appointment Inquiry: ${s}`)}&body=${encodeURIComponent(`Hi Mila,\n\nI'd love to request an appointment:\n- Service: ${s}\n- Preferred Timing: ${w}\n\nWhat availability do you have?`)}`;
+    });
+  </script>
+</body>
+</html>

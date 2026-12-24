@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signature Barber — Master Barber &amp; Men's Grooming in Houston, TX</title>
+  <meta name="description" content="15+ years of master barbering, precision fades, beard architecture, and men's grooming in Houston, TX by Signature Barber.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#09090b; --surface:#131317; --border:rgba(255,255,255,0.1); --border-strong:rgba(255,255,255,0.22); --text:#fafaf9; --muted:#a1a1aa; --gold:#d4af37; --gold-soft:#f0d27a; --font-serif:"Cormorant Garamond",Georgia,serif; --font-sans:"Plus Jakarta Sans",system-ui,sans-serif; --radius:20px; }
+    *, *::before, *::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased; }
+    img { display:block; max-inline-size:100%; block-size:auto; }
+    .container { inline-size:min(1180px, 100% - 2.5rem); margin-inline:auto; }
+    header { position:fixed; inset-block-start:0; inset-inline:0; z-index:40; background:linear-gradient(180deg, rgba(9,9,11,0.92) 0%, rgba(9,9,11,0.5) 75%, transparent 100%); backdrop-filter:blur(10px); border-block-end:1px solid rgba(255,255,255,0.06); }
+    .nav-bar { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding-block:1.1rem; }
+    .brand { font-family:var(--font-serif); font-size:1.65rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--text); text-decoration:none; }
+    .brand span { color:var(--gold); }
+    nav ul { list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:2rem; }
+    nav a { color:rgba(250,250,249,0.82); text-decoration:none; font-size:0.9rem; font-weight:500; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:0.9rem 1.6rem; border-radius:999px; font-weight:700; font-size:0.92rem; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform 0.2s ease, background 0.2s ease; }
+    .btn-primary { background:var(--gold); color:#161104; }
+    .btn-primary:hover { background:var(--gold-soft); transform:translateY(-2px); }
+    .btn-outline { background:rgba(9,9,11,0.5); color:var(--text); border-color:var(--border-strong); backdrop-filter:blur(8px); }
+    .hero { position:relative; min-block-size:min(94dvh, 860px); display:grid; align-items:end; padding-block:7rem clamp(3.5rem, 8vw, 5.5rem); overflow:clip; }
+    .hero-media { position:absolute; inset:0; z-index:0; }
+    .hero-media img { inline-size:100%; block-size:100%; object-fit:cover; filter:brightness(0.6) contrast(1.08); }
+    .hero-media::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(9,9,11,0.5) 0%, rgba(9,9,11,0.18) 40%, rgba(9,9,11,0.96) 98%), linear-gradient(90deg, rgba(9,9,11,0.88) 0%, rgba(9,9,11,0.36) 55%, transparent 100%); }
+    .hero-content { position:relative; z-index:1; max-inline-size:680px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.6rem; font-size:0.76rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-soft); margin-block-end:1rem; }
+    .eyebrow::before { content:""; inline-size:24px; block-size:1px; background:var(--gold-soft); }
+    h1 { font-family:var(--font-serif); font-size:clamp(2.8rem, 1.8rem + 3.8vw, 5rem); font-weight:600; line-height:0.99; margin-block:0 1.2rem; }
+    h1 em { font-style:italic; color:var(--gold-soft); font-weight:500; }
+    .hero-lead { font-size:clamp(1rem, 0.94rem + 0.35vw, 1.15rem); color:rgba(250,250,249,0.84); max-inline-size:50ch; margin-block:0 2rem; }
+    section { padding-block:clamp(4rem, 8vw, 6rem); }
+    h2 { font-family:var(--font-serif); font-size:clamp(2.1rem, 1.4rem + 2.2vw, 3.25rem); font-weight:600; line-height:1.06; margin-block:0 1rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; margin-block-start:2.5rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; }
+    .card h3 { font-family:var(--font-serif); font-size:1.65rem; margin:0 0 0.5rem; }
+    .card p { margin:0; color:var(--muted); font-size:0.94rem; }
+    .band { background:var(--surface); border-block:1px solid var(--border); }
+    .split { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:3rem; align-items:start; }
+    .form-box { background:var(--bg); border:1px solid var(--border-strong); border-radius:22px; padding:clamp(1.75rem, 4vw, 2.4rem); }
+    .field { margin-block-end:1.1rem; }
+    .field label { display:block; font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-block-end:0.4rem; }
+    .field select, .field input { inline-size:100%; padding:0.85rem 1rem; border-radius:10px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font:inherit; }
+    footer { padding-block:2.5rem; color:var(--muted); font-size:0.88rem; }
+    .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
+    .footer-inner a { color:var(--gold-soft); text-decoration:none; font-weight:600; }
+    @media (max-width:680px) { nav li:not(:last-child) { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#top">Signature <span>Barber</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#services">Grooming</a></li>
+          <li><a href="#book">Appointments</a></li>
+          <li><a class="btn btn-primary" href="#book">Book Chair</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media"><img src="./hero.jpg" alt="Master barbershop interior in Houston with classic grooming chairs" width="1600" height="900" fetchpriority="high"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Houston, Texas · 15+ Years Master Barbering</span>
+          <h1>Precision cuts &amp; executive <em>grooming</em> in Houston.</h1>
+          <p class="hero-lead">Over 15 years perfecting clean fades, tailored scissor work, hot-towel beard rituals, and signature men's grooming products.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.9rem;">
+            <a class="btn btn-primary" href="#book">Request Appointment →</a>
+            <a class="btn btn-outline" href="#services">Explore Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="services" class="container">
+      <span class="eyebrow">Master Services</span>
+      <h2>Consistent craftsmanship every single visit.</h2>
+      <div class="grid">
+        <article class="card"><h3>Signature Cut &amp; Fade</h3><p>Precision taper, razor line-up, and tailored styling designed for your hair texture and growth pattern.</p></article>
+        <article class="card"><h3>Executive Cut + Beard Ritual</h3><p>Full haircut paired with hot towel prep, straight-razor beard sculpting, and nourishing oils.</p></article>
+        <article class="card"><h3>Grooming Products &amp; VIP</h3><p>Curated men's grooming essentials and private appointment availability across Houston.</p></article>
+      </div>
+    </section>
+    <section id="book" class="band">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Reserve Your Chair</span>
+          <h2>Book your next Houston grooming session.</h2>
+          <p style="color:var(--muted); max-inline-size:46ch;">Choose your service and preferred day below to send a direct booking request.</p>
+        </div>
+        <aside class="form-box">
+          <form id="sb-form">
+            <div class="field"><label for="svc">Service</label><select id="svc"><option>Signature Cut &amp; Fade</option><option selected>Executive Cut + Beard Ritual</option><option>Beard Sculpt &amp; Hot Towel</option></select></div>
+            <div class="field"><label for="day">Preferred Day &amp; Time</label><input id="day" type="text" placeholder="e.g. Friday afternoon or Saturday morning"></div>
+            <button class="btn btn-primary" type="submit" style="inline-size:100%;">Request Appointment →</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><div>© Signature Barber · Houston, TX</div><div><a href="mailto:100haircuts@gmail.com">100haircuts@gmail.com</a></div></div></footer>
+  <script>
+    document.getElementById("sb-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const s = document.getElementById("svc").value, d = document.getElementById("day").value.trim() || "Next available";
+      window.location.href = `mailto:100haircuts@gmail.com?subject=${encodeURIComponent(`Appointment Request: ${s}`)}&body=${encodeURIComponent(`Hi Signature Barber,\n\nI'd like to book:\n- Service: ${s}\n- Preferred Day/Time: ${d}\n\nWhat openings do you have?`)}`;
+    });
+  </script>
+</body>
+</html>

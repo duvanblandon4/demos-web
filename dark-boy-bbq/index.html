@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Boy BBQ — Slow-Smoked Southern BBQ &amp; Catering in Orlando, FL</title>
+  <meta name="description" content="Authentic slow-smoked Southern BBQ, brisket, ribs, and private event catering in Orlando, FL by Dark Boy BBQ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0c0907; --surface:#17110d; --border:rgba(255,244,230,0.12); --border-strong:rgba(255,244,230,0.24); --text:#fbf5ee; --muted:#bfa996; --accent:#dc2626; --accent-hover:#ef4444; --font-display:"Oswald",system-ui,sans-serif; --font-sans:"Inter",system-ui,sans-serif; --radius:16px; }
+    *, *::before, *::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+    img { display:block; max-inline-size:100%; block-size:auto; }
+    .container { inline-size:min(1180px, 100% - 2.5rem); margin-inline:auto; }
+    header { position:fixed; inset-block-start:0; inset-inline:0; z-index:40; background:linear-gradient(180deg, rgba(12,9,7,0.92) 0%, rgba(12,9,7,0.5) 75%, transparent 100%); backdrop-filter:blur(10px); border-block-end:1px solid rgba(255,244,230,0.06); }
+    .nav-bar { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding-block:1.05rem; }
+    .brand { font-family:var(--font-display); font-size:1.45rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--text); text-decoration:none; }
+    .brand span { color:var(--accent-hover); }
+    nav ul { list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:2rem; }
+    nav a { color:rgba(251,245,238,0.82); text-decoration:none; font-size:0.9rem; font-weight:500; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:0.9rem 1.65rem; border-radius:10px; font-family:var(--font-display); font-weight:600; font-size:1rem; letter-spacing:0.05em; text-transform:uppercase; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform 0.2s ease, background 0.2s ease; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { background:var(--accent-hover); transform:translateY(-2px); }
+    .btn-outline { background:rgba(12,9,7,0.5); color:var(--text); border-color:var(--border-strong); backdrop-filter:blur(8px); }
+    .hero { position:relative; min-block-size:min(94dvh, 860px); display:grid; align-items:end; padding-block:7rem clamp(3.5rem, 8vw, 5.5rem); overflow:clip; }
+    .hero-media { position:absolute; inset:0; z-index:0; }
+    .hero-media img { inline-size:100%; block-size:100%; object-fit:cover; filter:brightness(0.6) contrast(1.08); }
+    .hero-media::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,9,7,0.5) 0%, rgba(12,9,7,0.18) 40%, rgba(12,9,7,0.96) 98%), linear-gradient(90deg, rgba(12,9,7,0.88) 0%, rgba(12,9,7,0.36) 55%, transparent 100%); }
+    .hero-content { position:relative; z-index:1; max-inline-size:680px; }
+    .eyebrow { display:inline-block; font-family:var(--font-display); font-size:0.85rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent-hover); margin-block-end:0.9rem; }
+    h1 { font-family:var(--font-display); font-size:clamp(2.8rem, 1.8rem + 4vw, 5.1rem); font-weight:700; line-height:0.96; text-transform:uppercase; margin-block:0 1.2rem; }
+    .hero-lead { font-size:clamp(1rem, 0.94rem + 0.35vw, 1.15rem); color:rgba(251,245,238,0.84); max-inline-size:50ch; margin-block:0 2rem; }
+    section { padding-block:clamp(4rem, 8vw, 6rem); }
+    h2 { font-family:var(--font-display); font-size:clamp(2.1rem, 1.4rem + 2.2vw, 3.3rem); text-transform:uppercase; line-height:1.02; margin-block:0 1rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; margin-block-start:2.5rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; }
+    .card h3 { font-family:var(--font-display); font-size:1.45rem; text-transform:uppercase; margin:0 0 0.5rem; }
+    .card p { margin:0; color:var(--muted); font-size:0.94rem; }
+    .band { background:var(--surface); border-block:1px solid var(--border); }
+    .split { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:3rem; align-items:start; }
+    .form-box { background:var(--bg); border:1px solid var(--border-strong); border-radius:20px; padding:clamp(1.75rem, 4vw, 2.4rem); }
+    .field { margin-block-end:1.1rem; }
+    .field label { display:block; font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-block-end:0.4rem; }
+    .field select, .field input { inline-size:100%; padding:0.85rem 1rem; border-radius:10px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font:inherit; }
+    footer { padding-block:2.5rem; color:var(--muted); font-size:0.88rem; }
+    .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
+    .footer-inner a { color:var(--accent-hover); text-decoration:none; font-weight:600; }
+    @media (max-width:680px) { nav li:not(:last-child) { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#top">Dark Boy <span>BBQ</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#smokehouse">Smokehouse</a></li>
+          <li><a href="#catering">Catering</a></li>
+          <li><a class="btn btn-primary" href="#catering">Book BBQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media"><img src="./hero.jpg" alt="Slow-smoked Southern BBQ ribs and brisket sliced fresh in Orlando" width="1600" height="900" fetchpriority="high"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Orlando, Florida · Southern BBQ &amp; Private Catering</span>
+          <h1>Real hardwood smoke. Fall-off-the-bone Orlando BBQ.</h1>
+          <p class="hero-lead">Low-and-slow smoked ribs, tender brisket, pulled pork, and scratch Southern sides catered fresh for Orlando birthdays, game days, weddings, and corporate events.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.9rem;">
+            <a class="btn btn-primary" href="#catering">Request Catering Quote →</a>
+            <a class="btn btn-outline" href="#smokehouse">View Menu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="smokehouse" class="container">
+      <span class="eyebrow">From the Pit</span>
+      <h2>Smoked fresh, never rushed.</h2>
+      <div class="grid">
+        <article class="card"><h3>Signature Ribs &amp; Brisket</h3><p>Dry-rubbed and smoked over seasoned hardwood for rich bark and juicy flavor.</p></article>
+        <article class="card"><h3>Scratch Southern Sides</h3><p>Baked mac &amp; cheese, smoked baked beans, collards, and buttery cornbread.</p></article>
+        <article class="card"><h3>Orlando Private Catering</h3><p>Drop-off trays or full-service pitmaster setups for 20 to 200+ guests.</p></article>
+      </div>
+    </section>
+    <section id="catering" class="band">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Lock In Your Event</span>
+          <h2>Get a custom Orlando BBQ catering quote.</h2>
+          <p style="color:var(--muted); max-inline-size:46ch;">Tell us your event date and guest count below to send a direct catering request.</p>
+        </div>
+        <aside class="form-box">
+          <form id="db-form">
+            <div class="field"><label for="ev">Event Type</label><select id="ev"><option>Backyard Party / Family Event</option><option>Corporate / Office Lunch</option><option>Wedding / Milestone</option></select></div>
+            <div class="field"><label for="g">Guest Count</label><select id="g"><option>20–40 guests</option><option selected>40–80 guests</option><option>80+ guests</option></select></div>
+            <div class="field"><label for="d">Date &amp; Orlando Area</label><input id="d" type="text" placeholder="e.g. Saturday in Winter Park / Kissimmee"></div>
+            <button class="btn btn-primary" type="submit" style="inline-size:100%;">Request BBQ Quote →</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><div>© Dark Boy BBQ · Orlando, FL</div><div><a href="mailto:1Darkboybbq@gmail.com">1Darkboybbq@gmail.com</a></div></div></footer>
+  <script>
+    document.getElementById("db-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ev = document.getElementById("ev").value, g = document.getElementById("g").value, d = document.getElementById("d").value.trim() || "TBD";
+      window.location.href = `mailto:1Darkboybbq@gmail.com?subject=${encodeURIComponent(`BBQ Catering Quote: ${ev} (${g})`)}&body=${encodeURIComponent(`Hi Dark Boy BBQ,\n\nI'd love a catering quote:\n- Event: ${ev}\n- Guests: ${g}\n- Date & Area: ${d}\n\nWhat packages and dates are available?`)}`;
+    });
+  </script>
+</body>
+</html>
