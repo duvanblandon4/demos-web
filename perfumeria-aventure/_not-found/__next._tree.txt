@@ -1,4 +1,4 @@
-:HL["/demos-web/perfumeria-aventure/_next/static/chunks/09jjauwyq-pn0.css","style"]
+:HL["/demos-web/perfumeria-aventure/_next/static/chunks/23pe6rax81mkf.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"aHBVpiptw1J0w5e40bk4c","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"xYT628F4CFLvZiQ8dqrS4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
