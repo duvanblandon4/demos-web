@@ -1,4 +1,4 @@
-:HL["/demos-web/joyeria-empire/_next/static/chunks/1gv_a4frl6u42.css","style"]
+:HL["/demos-web/joyeria-empire/_next/static/chunks/1botbsbl_on8k.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"_DujdmvJEN8swefU2qJsZ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"jRz-4p-pAsoEXmZVSnpJv","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
