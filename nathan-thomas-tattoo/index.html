@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nathan Thomas Tattoo — Custom Black &amp; Grey Artistry in Houston, TX</title>
+  <meta name="description" content="Bold custom black and grey tattoos, sleeves, and precision custom work in Houston, TX by Nathan Thomas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0d0e10; --surface:#16181c; --border:rgba(255,255,255,0.11); --border-strong:rgba(255,255,255,0.24); --text:#f3f4f6; --muted:#9ca3af; --accent:#c9964c; --accent-dark:#a67834; --font-display:"Oswald",system-ui,sans-serif; --font-sans:"Plus Jakarta Sans",system-ui,sans-serif; --radius:16px; }
+    *, *::before, *::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased; }
+    img { display:block; max-inline-size:100%; block-size:auto; }
+    .container { inline-size:min(1160px, 100% - 2.5rem); margin-inline:auto; }
+    header { position:sticky; inset-block-start:0; z-index:40; background:rgba(13,14,16,0.92); backdrop-filter:blur(12px); border-block-end:1px solid var(--border); }
+    .nav-bar { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding-block:1.05rem; }
+    .brand { font-family:var(--font-display); font-size:1.55rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--text); text-decoration:none; }
+    .brand span { color:var(--accent); }
+    nav ul { list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:2rem; }
+    nav a { color:var(--muted); text-decoration:none; font-size:0.88rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:0.9rem 1.65rem; border-radius:10px; font-weight:700; font-size:0.9rem; text-decoration:none; border:1px solid transparent; cursor:pointer; text-transform:uppercase; letter-spacing:0.06em; transition:transform 0.2s ease, background 0.2s ease; }
+    .btn-primary { background:var(--accent); color:#0d0e10; }
+    .btn-primary:hover { background:var(--accent-dark); transform:translateY(-2px); }
+    .btn-outline { background:transparent; color:var(--text); border-color:var(--border-strong); }
+    .hero { padding-block:clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 7vw, 5.5rem); }
+    .hero-split { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:clamp(2rem, 5vw, 4rem); align-items:center; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.6rem; font-size:0.75rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent); margin-block-end:1.1rem; }
+    .eyebrow::before { content:""; inline-size:24px; block-size:2px; background:var(--accent); }
+    h1 { font-family:var(--font-display); font-size:clamp(2.7rem, 1.8rem + 3.5vw, 4.5rem); font-weight:700; line-height:1.02; text-transform:uppercase; margin-block:0 1.25rem; }
+    h1 span { color:var(--accent); }
+    .hero-lead { font-size:1.04rem; color:var(--muted); max-inline-size:46ch; margin-block:0 2rem; }
+    .hero-photo { border-radius:20px; overflow:clip; border:1px solid var(--border); aspect-ratio:4 / 3; }
+    .hero-photo img { inline-size:100%; block-size:100%; object-fit:cover; }
+    section { padding-block:clamp(3.5rem, 7vw, 5.5rem); }
+    h2 { font-family:var(--font-display); font-size:clamp(2rem, 1.4rem + 2vw, 3rem); text-transform:uppercase; line-height:1.08; margin-block:0 1rem; }
+    .band { background:var(--surface); border-block:1px solid var(--border); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; margin-block-start:2.5rem; }
+    .card { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; }
+    .card h3 { font-family:var(--font-display); font-size:1.45rem; text-transform:uppercase; letter-spacing:0.04em; margin:0 0 0.5rem; color:var(--accent); }
+    .card p { margin:0; color:var(--muted); font-size:0.94rem; }
+    .split { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:3rem; align-items:start; }
+    .form-box { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:clamp(1.75rem, 4vw, 2.5rem); }
+    .field { margin-block-end:1.15rem; }
+    .field label { display:block; font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-block-end:0.45rem; }
+    .field select, .field input { inline-size:100%; padding:0.85rem 1rem; border-radius:10px; border:1px solid var(--border-strong); background:var(--bg); color:var(--text); font:inherit; }
+    footer { border-block-start:1px solid var(--border); padding-block:2.5rem; color:var(--muted); font-size:0.9rem; }
+    .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; }
+    .footer-inner a { color:var(--accent); text-decoration:none; font-weight:700; }
+    @media (max-width:680px) { nav li:not(:last-child) { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#top">Nathan Thomas <span>Tattoo</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#work">Specialties</a></li>
+          <li><a href="#book">Consult</a></li>
+          <li><a class="btn btn-primary" href="#book">Book Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-split">
+        <div>
+          <span class="eyebrow">Houston, Texas · Custom Tattoo Artist</span>
+          <h1>High-contrast custom <span>black &amp; grey</span> built to last.</h1>
+          <p class="hero-lead">Custom sleeves, realism, and bold black-and-grey pieces in Houston by Nathan Thomas—engineered for clean saturation, strong composition, and lifelong readability.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.9rem;">
+            <a class="btn btn-primary" href="#book">Book Consultation →</a>
+            <a class="btn btn-outline" href="#work">See Specialties</a>
+          </div>
+        </div>
+        <div class="hero-photo"><img src="./hero.jpg" alt="Custom black and grey tattoo work in Houston by Nathan Thomas" width="1600" height="1067" fetchpriority="high"></div>
+      </div>
+    </section>
+    <section id="work" class="band">
+      <div class="container">
+        <span class="eyebrow">Core Specialties</span>
+        <h2>Precision craft for large-scale &amp; single-session pieces.</h2>
+        <div class="grid">
+          <article class="card"><h3>Full &amp; Half Sleeves</h3><p>Cohesive multi-session arm and leg sleeves planned from shoulder to wrist with seamless flow.</p></article>
+          <article class="card"><h3>Black &amp; Grey Realism</h3><p>Smooth tonal gradients, sharp contrast, and custom reference composition tailored to your vision.</p></article>
+          <article class="card"><h3>Cover-Ups &amp; Reworks</h3><p>Strategic dark-to-light layering to transform older ink into clean, bold new artwork.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="book" class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Direct Booking</span>
+          <h2>Lock in your next session in Houston.</h2>
+          <p style="color:var(--muted); max-inline-size:46ch;">Share your concept, placement, and whether you're looking for a half-day or full-day sit to email Nathan directly.</p>
+        </div>
+        <aside class="form-box">
+          <form id="nt-form">
+            <div class="field"><label for="svc">Session Type</label><select id="svc"><option>Full-Day Custom Session</option><option>Half-Day Custom Piece</option><option>Sleeve Consultation</option><option>Cover-Up / Rework</option></select></div>
+            <div class="field"><label for="idea">Concept &amp; Placement</label><input id="idea" type="text" placeholder="e.g. Outer forearm black &amp; grey realism"></div>
+            <button class="btn btn-primary" type="submit" style="inline-size:100%;">Send Booking Inquiry →</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><div>© Nathan Thomas Tattoo · Houston, TX</div><div><a href="mailto:Nathanthomastattooz@gmail.com">Nathanthomastattooz@gmail.com</a></div></div></footer>
+  <script>
+    document.getElementById("nt-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const s = document.getElementById("svc").value, i = document.getElementById("idea").value.trim() || "Custom piece";
+      window.location.href = `mailto:Nathanthomastattooz@gmail.com?subject=${encodeURIComponent(`Tattoo Booking: ${s}`)}&body=${encodeURIComponent(`Hey Nathan,\n\nI'd like to book a session:\n- Session Type: ${s}\n- Concept & Placement: ${i}\n\nWhat's your next availability?`)}`;
+    });
+  </script>
+</body>
+</html>
