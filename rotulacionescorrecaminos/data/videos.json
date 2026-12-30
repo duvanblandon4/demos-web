@@ -1,0 +1,25 @@
+{
+  "hero": {
+    "src": "assets/video/hero-rotulacion.mp4",
+    "poster": "assets/video/hero-rotulacion-poster.jpg",
+    "w": 1280,
+    "h": 720
+  },
+  "items": [
+    {
+      "src": "assets/video/proceso-wrap-deportivo.mp4",
+      "poster": "assets/video/proceso-wrap-deportivo-poster.jpg",
+      "title": "Rotulación integral de vehículo deportivo"
+    },
+    {
+      "src": "assets/video/instalacion-flota-titan.mp4",
+      "poster": "assets/video/instalacion-flota-titan-poster.jpg",
+      "title": "Instalación de vinil en flota corporativa"
+    },
+    {
+      "src": "assets/video/corte-vinil-autobus.mp4",
+      "poster": "assets/video/corte-vinil-autobus-poster.jpg",
+      "title": "Preparación y laminado de vinil para autobús"
+    }
+  ]
+}
